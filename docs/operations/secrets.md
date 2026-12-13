@@ -70,7 +70,7 @@ The framework recommends 1Password specifically because:
     copy would shadow `/usr/bin/op` on PATH and break the integration
     with `connection reset`. On macOS the app checks the code
     signature instead, and mise owns op (`mise/config.macos.toml`).
-    See [Troubleshooting](../reference/troubleshooting.md#op-cannot-talk-to-the-1password-desktop-app).
+    See [Troubleshooting](../setup/troubleshooting.md#op-cannot-talk-to-the-1password-desktop-app).
 
 A 1Password reference looks like:
 

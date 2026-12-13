@@ -37,9 +37,9 @@ Thumbs.db
 .idea/httpRequests/
 .idea/replstate.xml
 
-# Some teams also want to gitignore .idea/dataSources.xml entirely;
-# uncomment if you don't want JetBrains data-source definitions in git
-# (the framework leans toward this for consistency with non-JetBrains users):
+# Committing .idea/dataSources.xml is the team's choice (see
+# docs/setup/guides/jetbrains/settings.md). Uncomment to keep data-source
+# definitions out of git, e.g. for teams that mix editors:
 # .idea/dataSources.xml
 
 # Vim/Neovim swap and undo

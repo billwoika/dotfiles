@@ -156,7 +156,11 @@ code" and "Optimize imports."
 equivalent to your config.
 
 The framework's `settings.json.example` template ships with
-`formatOnSave` disabled.
+`formatOnSave` disabled both at the workspace level and inside every
+language block. The second is required: language defaults contributed
+by extensions (Ruby LSP enables format-on-save and format-on-type for
+Ruby) outrank a non-language workspace setting. See
+[Settings and the Settings Hierarchy](../setup/guides/vscode/settings.md#rule-two-language-specific-beats-everything-below-it).
 
 ### The same problem wears other masks
 
@@ -296,29 +300,18 @@ The framework's defenses:
 ## Debugging — the underused capability
 
 The framework takes a clear position: **use the debugger, not print
-statements.** Debugger breakpoints, watch expressions, and evaluate
-panels provide the same information as print debugging without
-modifying source, without cleanup, and with the ability to inspect
-state interactively.
+statements.** A debugger shows the whole state at a paused line,
+without modifying source and without cleanup. Where a pause would
+disturb the problem, a **logpoint** logs a message without editing
+the source, and permanent observability belongs in
+[structured logging](../handbook/logging.md).
 
-### Key capabilities
-
-- **Breakpoints** — pause execution at a specific line
-- **Watch expressions** — monitor variables across execution steps
-- **Evaluate panel** — run arbitrary expressions in the current scope
-- **Logpoints** — emit log output at a specific line *without*
-  modifying source (the proper `console.log` replacement)
-- **Conditional breakpoints** — pause only when a condition is true
-- **Exception breakpoints** — pause on thrown exceptions before they
-  propagate
-
-### Reference debug configurations
-
-The framework ships `launch.json.example` (VS Code) and JetBrains
-run configurations for:
-
-- **Ruby**: RSpec current file via `bundle exec rspec`
-- **Python**: pytest current file via `uv run pytest`
+The [Debugging](../setup/guides/debugging/index.md) guides cover the
+method and each language's terminal debugger, and
+[Debugging in VS Code](../setup/guides/vscode/debugging.md) covers
+breakpoint types, the Debug Adapter Protocol, and the framework's
+`launch.json.example` (Ruby, Python, and Node configurations, plus
+attach configurations for running processes and containers).
 
 ## Browser developer tools
 
@@ -341,9 +334,13 @@ documentation, and diagnostics. The framework's stance: **rely on
 LSP, not grep, for code navigation** in projects large enough to have
 a language server.
 
-When the IDE is wrong — and LSP occasionally is — the terminal is the
+When the IDE is wrong, and LSP occasionally is, the terminal is the
 fallback: `grep -r`, `git grep`, `ag`, `rg`. The
 [shell aliases](../shell-environment/aliases.md) include shortcuts for these.
+
+How language servers work, how they find each project's runtime under
+mise and rv, and how to diagnose one that is wrong is covered in the
+[Language Servers](../setup/guides/vscode/language-servers.md) guide.
 
 ## Source control integration
 
@@ -359,6 +356,10 @@ operations, anything scripted or automated, `git bisect`.
 terminal and IDE contexts. The delta pager configured in
 `git/config` provides syntax-highlighted diffs in the terminal.
 
+How VS Code's Source Control view uses the framework's git
+configuration, hooks, and signing, and the settings worth changing, is
+covered in [Source Control in VS Code](../setup/guides/vscode/source-control.md).
+
 ## Database and DDL artifacts
 
 For projects with databases:
@@ -367,9 +368,14 @@ For projects with databases:
   the equivalent in your framework is the source of truth for schema.
 - **IDE-generated DDL** (DataGrip's "DDL data source") is a read-only
   convenience, not a source of truth.
-- **`.idea/dataSources.xml`** can be committed (it contains connection
-  metadata, not credentials). `.idea/dataSources.local.xml` must be
-  gitignored (it may contain credentials).
+- **`.idea/dataSources.xml`** is a team decision: committing it gives
+  JetBrains users working development connections on clone; ignoring
+  it and documenting connections in a `db/README.md` serves mixed
+  teams. Either way, `.idea/dataSources.local.xml` and
+  `.idea/dataSources/` are never committed, and a committed
+  `dataSources.xml` holds development connections only, with no
+  password in a JDBC URL. See
+  [JetBrains Settings](../setup/guides/jetbrains/settings.md#data-sources).
 
 ## Test integration
 

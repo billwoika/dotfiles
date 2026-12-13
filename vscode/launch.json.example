@@ -8,45 +8,48 @@
   // launch.json on day one; they pick a config from the dropdown and
   // start debugging.
   //
-  // Section 22.7 in the framework doc covers the philosophy and the
-  // logpoints-as-console.log-replacement pattern. This file is the
-  // reference implementation.
+  // The "Debugging in VS Code" guide (docs/setup/guides/vscode/debugging.md)
+  // explains every entry, the Debug Adapter Protocol, and logpoints as
+  // the replacement for print statements.
+  //
+  // Every "type" below is provided by an extension, so each must appear
+  // in .vscode/extensions.json: ruby_lsp (Shopify.ruby-lsp), debugpy
+  // (ms-python.debugpy, installed with ms-python.python), node (built in).
   // ─────────────────────────────────────────────────────────────────
 
   "version": "0.2.0",
 
   "configurations": [
     // ── Ruby ───────────────────────────────────────────────────────
-    // Requires the `debug` gem (default in Ruby 3.1+) and the Shopify
-    // ruby-lsp + Ruby Debug VS Code extensions.
+    // Requires the `debug` gem (bundled with Ruby 3.1+, in the Gemfile of
+    // Rails 7+ apps) and the Ruby LSP extension, which provides the
+    // ruby_lsp debugger. "program" is a full command, not a file path.
     {
       "type": "ruby_lsp",
       "name": "Ruby: Run current file",
       "request": "launch",
-      "program": "${file}",
-      "cwd": "${workspaceFolder}"
+      "program": "ruby ${file}"
     },
     {
       "type": "ruby_lsp",
-      "name": "Ruby: Run RSpec for current file",
+      "name": "Ruby: RSpec current file",
       "request": "launch",
-      "program": "${workspaceFolder}/bin/rspec ${file}",
-      "cwd": "${workspaceFolder}"
+      "program": "bundle exec rspec ${file}"
     },
     {
       "type": "ruby_lsp",
       "name": "Ruby: Attach to running process",
-      "request": "attach",
-      "cwd": "${workspaceFolder}"
+      "request": "attach"
     },
-    // For Rails projects: attach to a `bin/rails server` running with
+    // For Rails projects: start the server with the debugger listening,
     //   RUBY_DEBUG_OPEN=true bin/rails server
-    // The above attach config will discover the listening debug socket.
+    // then use the attach config above, which connects to the local
+    // debug socket. For a process in a container, add "debugPort".
 
     // ── Python ─────────────────────────────────────────────────────
-    // Requires the Python extension (ms-python.python). uv-managed
-    // projects work out of the box; the interpreter path comes from
-    // the workspace's uv environment.
+    // Requires the Python extension (ms-python.python), which installs
+    // the Python Debugger (ms-python.debugpy). The interpreter is the one
+    // selected for the workspace: the project's .venv under the framework.
     {
       "type": "debugpy",
       "name": "Python: Current file",
@@ -77,9 +80,11 @@
       "justMyCode": false
     },
 
-    // ── Node / bun ─────────────────────────────────────────────────
-    // bun supports the V8 inspector protocol; node uses it natively.
-    // VS Code's built-in node debugger handles both.
+    // ── Node ───────────────────────────────────────────────────────
+    // VS Code's built-in JavaScript debugger speaks the V8 inspector
+    // protocol. Node is the framework's runtime; bun is the package
+    // manager only. (bun runs on JavaScriptCore, whose debugger uses the
+    // WebKit protocol and needs Bun's own extension, so it is not here.)
     {
       "type": "node",
       "name": "Node: Current file",
@@ -88,15 +93,6 @@
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
-    },
-    {
-      "type": "node",
-      "name": "bun: Current file",
-      "request": "launch",
-      "runtimeExecutable": "bun",
-      "program": "${file}",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal"
     },
     {
       "type": "node",
@@ -116,8 +112,11 @@
     //
     // Example for Python in a docker compose service:
     //   command: python -m debugpy --listen 0.0.0.0:5678 --wait-for-client app.py
-    //   ports: ["5678:5678"]
+    //   ports: ["127.0.0.1:5678:5678"]
     // Then use the "Python: Attach to remote" config above.
+    //
+    // Publish debug ports on 127.0.0.1 only. A debugger port grants full
+    // code execution; "5678:5678" would expose it on every host interface.
   ],
 
   "compounds": [

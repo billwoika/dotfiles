@@ -29,7 +29,8 @@ dotfiles/                    # lives at ~/development/personal/repos/dotfiles
 │   ├── git/                 Git configuration and practices
 │   ├── operations/          Secrets, SSH, environment
 │   ├── handbook/            Design opinions and patterns
-│   └── reference/           Customization, test suite, this page
+│   ├── setup/               Runbook, platform setup, guides, this page
+│   └── reference/           Firmware and UEFI reference library
 │
 ├── zsh/                     Zsh configuration (22 files)
 │   ├── zshenv               ~/.zshenv bootstrap (thin shim)

@@ -1,6 +1,6 @@
 # Firmware Checklist
 
-The [Firmware and UEFI](../firmware/index.md) section documents every
+The [Firmware and UEFI](../../reference/firmware/index.md) section documents every
 firmware setting in detail — what it does, why it exists, and when to
 change it. This page distills that into an actionable checklist for
 setting up a new machine.
@@ -40,7 +40,7 @@ mode and create an MBR partition table — producing a system that
 works but cannot use Secure Boot, cannot boot from disks larger
 than 2TB, and will require a reinstall to convert to UEFI later.
 
-See [UEFI vs BIOS](../firmware/index.md#uefi-vs-bios) for the full
+See [UEFI vs BIOS](../../reference/firmware/index.md#uefi-vs-bios) for the full
 explanation.
 
 ### Storage mode: AHCI
@@ -64,7 +64,7 @@ interface. This is the single most common "installer can't find my
 disk" problem. Intel VMD similarly hides NVMe drives behind a
 virtual controller.
 
-See [Storage](../firmware/storage.md) for details on AHCI vs RAID
+See [Storage](../../reference/firmware/storage.md) for details on AHCI vs RAID
 and VMD.
 
 !!! warning "Dual-boot caution"
@@ -72,7 +72,7 @@ and VMD.
     If Windows is already installed with the storage controller in
     RST mode, switching to AHCI will prevent Windows from booting.
     The fix is documented in the
-    [Storage page](../firmware/storage.md#sata-controller-modes) —
+    [Storage page](../../reference/firmware/storage.md#sata-controller-modes) —
     boot Windows into Safe Mode before switching, then reboot
     normally after the switch.
 
@@ -96,7 +96,7 @@ boundary. If a DKMS module (NVIDIA drivers, VirtualBox, ZFS)
 requires it, the correct fix is MOK key enrollment, not disabling
 Secure Boot.
 
-See [Secure Boot](../firmware/secure-boot.md) for the chain of
+See [Secure Boot](../../reference/firmware/secure-boot.md) for the chain of
 trust, MOK enrollment, and the specific cases where disabling is
 justified.
 
@@ -129,7 +129,7 @@ On many laptops, virtualization is **disabled by default**. This is
 the first setting to check if Docker or Podman fails to start on a
 new machine.
 
-See [Virtualization](../firmware/virtualization.md) for VT-x, IOMMU,
+See [Virtualization](../../reference/firmware/virtualization.md) for VT-x, IOMMU,
 and nested virtualization.
 
 ### Display output: verify primary
@@ -151,7 +151,7 @@ boot. The machine is running — it just has no video output until
 the OS loads its GPU driver. This looks like a hang but is actually
 a firmware display routing issue.
 
-See [VGA and display settings](../firmware/index.md#vga-and-display-settings)
+See [VGA and display settings](../../reference/firmware/index.md#vga-and-display-settings)
 for DVMT allocation and multi-monitor configuration.
 
 ## After OS installation
@@ -183,7 +183,7 @@ cat /sys/power/mem_sleep
   State → "Linux" or "Windows and Linux."
 - If S0ix is the only option and battery drain in sleep is
   excessive, see the
-  [Power and Thermal](../firmware/power-thermal.md) page for tuning.
+  [Power and Thermal](../../reference/firmware/power-thermal.md) page for tuning.
 
 ### TPM: verify and consider enrollment
 
@@ -206,7 +206,7 @@ cat /sys/class/tpm/tpm0/tpm_version_major
   (Security → TPM / Security Chip / Intel PTT / AMD fTPM).
 - If using LUKS full-disk encryption, consider enrolling the TPM
   for automatic unlock at boot. See
-  [TPM](../firmware/tpm.md#disk-encryption-with-tpm) for the
+  [TPM](../../reference/firmware/tpm.md#disk-encryption-with-tpm) for the
   `systemd-cryptenroll` procedure.
 
 ### Thunderbolt security: set level
@@ -225,7 +225,7 @@ Connect). Level 0 gives any Thunderbolt device unrestricted DMA
 access to system memory.
 
 Only relevant on machines with Thunderbolt ports. See
-[USB and Thunderbolt](../firmware/usb.md#thunderbolt-security-levels).
+[USB and Thunderbolt](../../reference/firmware/usb.md#thunderbolt-security-levels).
 
 ### Battery charge thresholds (laptops)
 
@@ -243,7 +243,7 @@ in, setting start/stop thresholds (e.g., 75%/80%) significantly
 extends battery longevity. Lithium-ion batteries degrade faster
 when kept at 100% continuously.
 
-See [Power and Thermal](../firmware/power-thermal.md#charge-thresholds)
+See [Power and Thermal](../../reference/firmware/power-thermal.md#charge-thresholds)
 for ThinkPad-specific configuration and TLP/tlp integration.
 
 ## Optional tuning
@@ -253,16 +253,16 @@ them when a specific need arises.
 
 | Setting | When to change | Reference |
 |---------|---------------|-----------|
-| Above 4G Decoding | Discrete GPU with 8GB+ VRAM | [PCI and PCIe](../firmware/pcie.md#above-4g-decoding) |
-| Resizable BAR | Discrete GPU from 2020+ | [PCI and PCIe](../firmware/pcie.md#resizable-bar-rebar-smart-access-memory-sam) |
-| PCIe ASPM | Laptop battery life vs latency | [PCI and PCIe](../firmware/pcie.md#aspm-active-state-power-management) |
-| Fan curves | Desktop with configurable fans | [Power and Thermal](../firmware/power-thermal.md#firmware-fan-curve-settings) |
-| CPU power limits (PL1/PL2) | Performance tuning on desktop | [Power and Thermal](../firmware/power-thermal.md#cpu-power-limits-pl1pl2) |
-| Wake-on-LAN | Remote wake needed | [Power and Thermal](../firmware/power-thermal.md#wake-on-lan) |
-| USB legacy support | Keyboard not working in firmware | [USB and Thunderbolt](../firmware/usb.md#usb-legacy-support) |
-| XHCI Hand-off | USB devices fail after OS boots | [USB and Thunderbolt](../firmware/usb.md#xhci-hand-off) |
-| Nested virtualization | VMs inside VMs | [Virtualization](../firmware/virtualization.md#nested-virtualization) |
-| Serial console | Headless or remote machines | [Serial console access](../firmware/index.md#serial-console-access) |
+| Above 4G Decoding | Discrete GPU with 8GB+ VRAM | [PCI and PCIe](../../reference/firmware/pcie.md#above-4g-decoding) |
+| Resizable BAR | Discrete GPU from 2020+ | [PCI and PCIe](../../reference/firmware/pcie.md#resizable-bar-rebar-smart-access-memory-sam) |
+| PCIe ASPM | Laptop battery life vs latency | [PCI and PCIe](../../reference/firmware/pcie.md#aspm-active-state-power-management) |
+| Fan curves | Desktop with configurable fans | [Power and Thermal](../../reference/firmware/power-thermal.md#firmware-fan-curve-settings) |
+| CPU power limits (PL1/PL2) | Performance tuning on desktop | [Power and Thermal](../../reference/firmware/power-thermal.md#cpu-power-limits-pl1pl2) |
+| Wake-on-LAN | Remote wake needed | [Power and Thermal](../../reference/firmware/power-thermal.md#wake-on-lan) |
+| USB legacy support | Keyboard not working in firmware | [USB and Thunderbolt](../../reference/firmware/usb.md#usb-legacy-support) |
+| XHCI Hand-off | USB devices fail after OS boots | [USB and Thunderbolt](../../reference/firmware/usb.md#xhci-hand-off) |
+| Nested virtualization | VMs inside VMs | [Virtualization](../../reference/firmware/virtualization.md#nested-virtualization) |
+| Serial console | Headless or remote machines | [Serial console access](../../reference/firmware/index.md#serial-console-access) |
 
 ## The checklist as a table
 

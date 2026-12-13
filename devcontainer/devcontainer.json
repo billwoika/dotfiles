@@ -2,7 +2,10 @@
   // Reference devcontainer template for projects following this framework.
   // Copy this file to <project>/.devcontainer/devcontainer.json and adapt.
   //
-  // See framework Section 21.6 for the rationale and lifecycle.
+  // The "Devcontainers" guide (docs/setup/guides/vscode/devcontainers.md)
+  // explains every field. Personal setup does not belong here: dotfiles
+  // come from each engineer's own "dotfiles.repository" user setting, and
+  // personal extensions from "dev.containers.defaultExtensions".
 
   "name": "myproject",
 
@@ -12,41 +15,37 @@
     "context": ".."
   },
 
-  // Mount the host's dotfiles into the container so post-create.sh can
-  // bootstrap the same shell environment as the host.
-  "mounts": [
-    "source=${localEnv:HOME}/development/personal/repos/dotfiles,target=/home/vscode/dotfiles,type=bind,consistency=cached"
-  ],
-
   // Forward common dev ports back to the host. Adjust per project.
   "forwardPorts": [3000, 5173, 9292],
 
   // Run as the non-root vscode user created by Dockerfile.dev.
   "remoteUser": "vscode",
 
-  // After container creation, install dotfiles and project deps.
-  "postCreateCommand": "sh /workspaces/${localWorkspaceFolderBasename}/.devcontainer/post-create.sh",
+  // Lifecycle commands run from the workspace folder.
+  "postCreateCommand": "sh .devcontainer/post-create.sh",
 
   "customizations": {
     "vscode": {
+      // Keep in step with the project's .vscode/extensions.json: the
+      // container has its own extension set and does not read that file.
       "extensions": [
-        "ms-azuretools.vscode-docker",
-        "shopify.ruby-lsp",
-        "charliermarsh.ruff",
         "biomejs.biome",
+        "charliermarsh.ruff",
+        "ms-python.python",
+        "Shopify.ruby-lsp",
         "tamasfe.even-better-toml",
-        "GitHub.copilot",
-        "anthropic.claude-code"
+        "ms-azuretools.vscode-docker",
+        "EditorConfig.EditorConfig"
       ],
+      // Written to the container's machine settings (the Remote layer),
+      // below the project's committed .vscode/settings.json.
       "settings": {
-        "terminal.integrated.defaultProfile.linux": "zsh",
-        "editor.formatOnSave": true,
-        "files.eol": "\n"
+        "terminal.integrated.defaultProfile.linux": "zsh"
       }
     }
   },
 
-  // Resource expectations \u2014 the editor warns if the host can't meet these.
+  // Resource expectations: VS Code warns if the host can't meet these.
   "hostRequirements": {
     "cpus": 4,
     "memory": "8gb"

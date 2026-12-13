@@ -2,13 +2,16 @@
   Reference pytest run configuration for PyCharm.
   Place at .idea/runConfigurations/Pytest_current_file.xml in a Python project.
 
-  This config runs pytest against whatever test file is currently open,
-  using the project's mise/uv-managed Python interpreter.
+  This config runs pytest against whatever test file is currently open
+  (the $FilePath$ macro), using the project's interpreter.
 
-  Adjust SDK_NAME and INTERPRETER_OPTIONS to match your project's
-  Python setup. The framework's recommendation is to point at the mise
-  shim path (~/.local/share/mise/shims/python) so version resolution
-  honors mise.toml — see Section 22.5.2.
+  SDK_HOME is left empty and IS_MODULE_SDK is true, so the configuration
+  uses whatever interpreter the project is set to. Set that interpreter
+  to the project's uv-managed environment (.venv/bin/python), so the IDE
+  runs the same pytest and dependencies as `uv run pytest` does in the
+  terminal. Nothing machine-specific is stored in this file.
+
+  Guide: docs/setup/guides/jetbrains/debugging.md
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="pytest: current file" type="tests" factoryName="py.test">

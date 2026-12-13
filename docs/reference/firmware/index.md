@@ -320,8 +320,8 @@ The following pages cover each firmware domain in detail:
 Firmware configuration is a prerequisite for the platform-specific
 setup guides. Once firmware is configured correctly:
 
-- Fedora users proceed to [Fedora setup](../platform-setup/fedora.md)
+- Fedora users proceed to [Fedora setup](../../setup/platform-setup/fedora.md)
 - Debian/Ubuntu users proceed to
-  [Debian / Ubuntu setup](../platform-setup/debian-ubuntu.md)
+  [Debian / Ubuntu setup](../../setup/platform-setup/debian-ubuntu.md)
 - macOS users can skip this section entirely — Apple manages
   firmware and does not expose configuration to the user.

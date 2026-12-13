@@ -145,7 +145,7 @@ the directory leaks:
 Seeing one of these in `$HOME` means the tool ran with a stale
 environment, not that relocation failed. The fix is ordering: ensure
 the framework environment is active before installing or first running
-the tool (see the [onboarding runbook](../reference/onboarding.md)). If
+the tool (see the [onboarding runbook](../setup/onboarding.md)). If
 the directory already leaked, it is safe to remove the empty stub once
 the correctly-located one exists — but inspect first, because a tool
 that already wrote real data (gpg keys, cargo credentials) to the

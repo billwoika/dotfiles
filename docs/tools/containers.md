@@ -238,10 +238,16 @@ The framework provides additional reference templates in the
 ## Devcontainers
 
 Devcontainers standardize the development environment as a container
-definition checked into the repo. JetBrains IDEs (2025.3+) support the
-specification natively in-IDE; VS Code supports it through the
+definition checked into the repo. VS Code supports it through the
 first-party **Dev Containers** extension (made by Microsoft, but an
-add-on rather than built into the core editor).
+add-on rather than built into the core editor). JetBrains IDEs support
+it in two ways: Remote Development, which runs a backend IDE inside
+the container, and, since 2025.3, a native mode that opens the
+container project in the local IDE window and that JetBrains still
+describes as in development. In PyCharm, Dev Containers require the
+Pro tier. The
+[JetBrains Devcontainers guide](../setup/guides/jetbrains/devcontainers.md)
+covers both modes.
 
 ### When to opt in
 
@@ -271,17 +277,19 @@ directory of the dotfiles repository:
 ### The dotfiles-in-container pattern
 
 Devcontainers can clone your dotfiles into the container automatically.
-In VS Code settings:
+In VS Code user settings:
 
 ```json
 {
-  "dotfiles.repository": "https://github.com/your-username/dotfiles",
-  "dotfiles.installCommand": "sh bootstrap.sh"
+  "dotfiles.repository": "https://github.com/your-username/dotfiles"
 }
 ```
 
-This runs `bootstrap.sh` inside the container, giving you the same
-shell configuration, aliases, and tool setup as your host.
+VS Code finds and runs `bootstrap.sh` on its own, giving you the same
+shell configuration, aliases, and tool setup as your host. The
+[Devcontainers guide](../setup/guides/vscode/devcontainers.md) covers
+the details, including when the dotfiles are installed relative to the
+container's lifecycle commands.
 
 ## Performance tuning
 

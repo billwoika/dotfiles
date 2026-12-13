@@ -22,21 +22,23 @@ instructions, see the
 
 ## What you'll find here
 
-The site is organized into three sections. Each serves a different
+The site is organized into four sections. Each serves a different
 audience and a different purpose.
 
-### [Reference](reference/index.md)
+### [Setup](setup/index.md)
 
-Start here. The Reference section is the operational manual for the
-dotfiles themselves: repository structure, platform-specific setup
-guides (macOS, Fedora, Debian/Ubuntu), an onboarding runbook that
-takes a fresh machine to a working development environment, the
-customization guide for making the framework your own, the test suite
-that validates POSIX profile compliance, and troubleshooting for when
-things go wrong.
+Start here. The Setup section takes a machine from a fresh OS install
+to a working development environment. The
+[Onboarding Runbook](setup/onboarding.md) is the entry point: it goes
+from `git clone` through bootstrap, provisioning, SSH keys, git
+identities, and validation. Around it sit the platform-specific
+preparation guides (macOS, Fedora, Debian/Ubuntu, disk layout, and a
+firmware checklist), the After Installation guides that explain how
+the installed tools work, and the repository structure, customization
+guide, test suite, and troubleshooting pages.
 
 If the question is "how do I install this, configure this, or fix
-this," the answer is in Reference. Every page is bound to a specific
+this," the answer is in Setup. Every page is bound to a specific
 artifact in the repository — a config file, a script, a directory
 structure — and stays current with the code.
 
@@ -171,6 +173,14 @@ Every position acknowledges where it is wrong. The framework's stance
 is that patterns are tools to be evaluated, not orthodoxies to be
 defended — opinionated, but more interested in helping the reader
 decide than in declaring what is correct.
+
+### [Reference](reference/index.md)
+
+Background material that setup does not require. The Firmware and
+UEFI pages document the layers beneath the operating system — boot
+modes, Secure Boot, TPM, ACPI, storage controllers, PCIe, power
+management, and boot managers — for readers who want to understand
+what the Firmware Checklist is checking and why.
 
 ## How this site is built
 

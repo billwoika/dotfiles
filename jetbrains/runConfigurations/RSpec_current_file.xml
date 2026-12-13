@@ -9,6 +9,11 @@
   After committing this file, every engineer on the team has the same
   "Run RSpec on current spec file" entry in their Run Configuration
   dropdown — no per-developer setup required.
+
+  SHOULD_USE_SDK is false, so the configuration uses the project's Ruby
+  SDK rather than a Ruby named in this file.
+
+  Guide: docs/setup/guides/jetbrains/debugging.md
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="RSpec: current file" type="RSpecRunConfigurationType" factoryName="RSpec">
