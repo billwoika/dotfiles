@@ -538,7 +538,9 @@ on `conf.d/10-path.zsh` instead.
 
 ## Cloning a project
 
-After the machine is set up, the per-project workflow:
+After the machine is set up, the per-project workflow. To start a new
+project rather than clone one, see
+[Bootstrapping a Project](guides/bootstrapping.md).
 
 ```sh
 cd ~/development/work/repos

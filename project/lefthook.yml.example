@@ -1,0 +1,52 @@
+# lefthook.yml
+# ─────────────────────────────────────────────────────────────────────
+# Reference git hooks. Copy to <project>/lefthook.yml. Committed.
+# Guide: docs/setup/guides/bootstrapping.md
+#
+# `lefthook install` (run by `mise run setup`) registers the hooks with
+# git, once per clone.
+#
+# Every tool runs from the project's own environment (the .venv, the
+# bundle, node_modules), so the hook runs the same version as the
+# editor and CI. A command whose glob matches no staged file is
+# skipped, so the commands for languages the project does not use can
+# stay or go.
+# ─────────────────────────────────────────────────────────────────────
+
+pre-commit:
+  parallel: true
+  commands:
+    ruff:
+      glob: "*.py"
+      run: uv run ruff check {staged_files}
+
+    ruff-format:
+      glob: "*.py"
+      run: uv run ruff format --check {staged_files}
+
+    rubocop:
+      glob: "*.{rb,rake}"
+      run: bundle exec rubocop --force-exclusion {staged_files}
+
+    biome:
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
+      run: bunx biome check --no-errors-on-unmatched {staged_files}
+
+    # Block commits containing the marker for "temporary, remove before
+    # committing". This file is excluded, since it contains the marker.
+    no-do-not-commit:
+      run: |
+        if git diff --cached -- . ':(exclude)lefthook.yml' | grep -E "DO NOT COMMIT"; then
+          echo "Found 'DO NOT COMMIT' in staged changes."
+          exit 1
+        fi
+
+pre-push:
+  commands:
+    # The full suite before a push. `git push --no-verify` skips it,
+    # for emergencies only.
+    test:
+      run: mise run test
+      skip:
+        - merge
+        - rebase

@@ -1,0 +1,55 @@
+# mise.toml
+# ─────────────────────────────────────────────────────────────────────
+# Reference project configuration. Copy to <project>/mise.toml, keep
+# the lines for the project's languages, and delete the rest.
+# Committed. Guide: docs/setup/guides/bootstrapping.md
+#
+# Runtime versions live in each language's own file, not here:
+#   Python  .python-version   written by `uv python pin`; uv reads it
+#   Ruby    .ruby-version     written by `rv ruby pin`; rv owns Ruby,
+#                             so never list ruby under [tools]
+#   Node    .nvmrc or [tools] below
+# ─────────────────────────────────────────────────────────────────────
+
+[tools]
+# The hook runner, pinned per project so every clone runs the same
+# hooks whether or not the engineer uses the framework.
+lefthook = "2"
+# node = "24"       # JavaScript runtime, if the project has one
+# bun = "1.2"       # JavaScript package manager
+
+[env]
+# Non-secret project values only. Secrets are references resolved at
+# runtime: see docs/operations/secrets.md.
+# APP_ENV      = "development"
+# DATABASE_URL = "postgres://localhost:5432/myapp_development"
+
+[tasks.setup]
+description = "One-time project setup; run after git clone"
+run = [
+  "mise install",
+  "lefthook install",
+  # Python
+  # "uv sync",
+  # Ruby
+  # "rv ruby install",
+  # "rv ci",
+  # JavaScript
+  # "bun install --frozen-lockfile",
+]
+
+[tasks.test]
+description = "Run the test suite"
+# run = "uv run pytest"
+# run = "bundle exec rspec"
+# run = "bun test"
+run = "echo 'Set tasks.test in mise.toml' && exit 1"
+
+[tasks.lint]
+description = "Lint and check formatting across the whole project"
+run = [
+  # "uv run ruff check .",
+  # "uv run ruff format --check .",
+  # "bundle exec rubocop",
+  # "bunx biome check .",
+]

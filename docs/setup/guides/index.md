@@ -116,3 +116,11 @@ reader who already uses it gets the framework-specific details.
   without structured logging, Rollbar and Sentry, New Relic and
   Datadog, OpenTelemetry and `traceparent`, the incident flow, and
   sampling, cardinality, cost, and personal data.
+
+### Bootstrapping
+
+- **[Bootstrapping a Project](bootstrapping.md)**: a worked example
+  from an empty directory to a repository a stranger can clone: the
+  scaffold, `mise.toml` and its setup task, project-local tools,
+  hooks, ignore and attribute files, editor files, JetBrains and
+  VS Code templates and snippets, and the clone test.

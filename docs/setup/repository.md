@@ -20,6 +20,8 @@ dotfiles/                    # lives at ~/development/personal/repos/dotfiles
 ├── .editorconfig.example    Template for projects
 ├── .gitignore               Repo-level ignores
 ├── gitignore.example        Template for projects
+├── project/                 Project templates: mise.toml, lefthook.yml,
+│                            .gitattributes (see Bootstrapping a Project)
 │
 ├── docs/                    MkDocs source (Layer 2)
 │   ├── index.md

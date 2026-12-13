@@ -1,0 +1,26 @@
+# .gitattributes
+# ─────────────────────────────────────────────────────────────────────
+# Reference attributes. Copy to <project>/.gitattributes. Committed.
+# Guide: docs/setup/guides/bootstrapping.md
+#
+# The framework's global attributes (git/attributes) apply only on
+# machines that run the framework. This file applies to every clone,
+# and it is the only one GitHub reads: linguist-generated collapses
+# lockfiles in pull request diffs.
+# ─────────────────────────────────────────────────────────────────────
+
+# Normalize to LF on check-in
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Lockfiles: generated, collapsed in review. Gemfile.lock and uv.lock
+# stay diffable, since a reviewer can catch a surprise in them;
+# bun.lock and package-lock.json are large machine-written JSON and
+# skip diffing.
+Gemfile.lock      linguist-generated=true
+uv.lock           linguist-generated=true
+bun.lock          linguist-generated=true -diff
+package-lock.json linguist-generated=true -diff
