@@ -1,25 +1,20 @@
 # Reference
 
-Start here. This section covers everything you need to install,
-configure, and maintain the dotfiles — the practical information
-bound directly to the repository artifact.
+Background material. Nothing in this section is required to install
+or use the framework. The [Setup](../setup/index.md) section covers
+that path end to end, and links here only where a setup step benefits
+from a deeper explanation.
+
+The pages here document the layers beneath the operating system that
+the framework assumes are configured correctly. They are written as
+reference: read the section that matches the question, not the
+section front to back.
 
 ## In this section
 
-- **[Repository Structure](repository.md)** — the full file layout,
-  what `bootstrap.sh` does, and the symlinked-vs-copied distinction.
-- **[Platform Setup](platform-setup/index.md)** — machine-level
-  optimization for a fresh OS install. Covers
-  [macOS](platform-setup/macos.md),
-  [Fedora](platform-setup/fedora.md), and
-  [Debian/Ubuntu](platform-setup/debian-ubuntu.md). Run before the
-  Onboarding Runbook.
-- **[Onboarding Runbook](onboarding.md)** — step-by-step new-machine
-  setup from clone through validation.
-- **[Customization](customization.md)** — the placeholder string
-  convention, what to substitute when forking, version notes, and
-  the relationship between this site and earlier framework versions.
-- **[Test Suite](test-suite.md)** — the 30-test POSIX test suite for
-  the `~/.profile` shim, with test groups and key tests explained.
-- **[Troubleshooting](troubleshooting.md)** — common issues with mise,
-  git identity, SSH, shell startup, and direnv.
+- **[Firmware and UEFI](firmware/index.md)**: how the machine boots
+  and what the firmware controls, covering hardware topology, ACPI, Secure
+  Boot, virtualization extensions, TPM, storage controller modes, USB
+  and Thunderbolt, PCIe, power and thermal management, boot managers,
+  GRUB, and firmware updates. The actionable subset is distilled into
+  the [Firmware Checklist](../setup/platform-setup/firmware-checklist.md).

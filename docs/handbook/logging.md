@@ -3,7 +3,7 @@
 ## The state of most application logs
 
 Open the log output of a production application for the first time.
-In many codebases, what you find is this:
+In many codebases, what turns up is this:
 
 ```
 Processing request...
@@ -77,10 +77,11 @@ chronological order. The `request_id` correlates the enrollment event
 with the authorization check, the customer lookup, and the original
 HTTP request — even if they occurred in different services.
 
-None of this is possible when the logs are unstructured strings. You
-cannot query `console.log("user found")` for a specific user. You
-cannot correlate `print("sync done")` with the request that triggered
-it. You cannot aggregate `puts "something happened"` into a metric.
+None of this is possible when the logs are unstructured strings.
+`console.log("user found")` cannot be queried for a specific user.
+`print("sync done")` cannot be correlated with the request that
+triggered it. `puts "something happened"` cannot be aggregated into a
+metric.
 The information was never recorded — only a human-readable fragment
 was emitted, and the context that would make it useful was in the
 developer's head at the time they wrote the statement.
@@ -411,9 +412,9 @@ organization migrates from one APM vendor to another, the
 instrumentation code does not change. Only the exporter configuration
 changes.
 
-The recommendation is direct: **if you must mix telemetry and
-tracing code into the application itself, keep it to open protocols
-whenever possible.** OTel is the de facto standard. Vendor-specific
+The recommendation is direct: **where telemetry and tracing code must
+live in the application itself, keep it to open protocols whenever
+possible.** OTel is the de facto standard. Vendor-specific
 SDKs should be the exception — used only when the vendor provides
 capability that OTel does not yet support, and isolated behind an
 adapter so the vendor dependency does not spread through the
@@ -426,18 +427,18 @@ codebase.
     rarely maintained with the same rigor as the vendor's API
     itself. The API is the product; the SDK is a convenience wrapper
     that may lag behind API changes by months or years, accumulate
-    unpatched dependencies, or silently drop support for your
-    language version.
+    unpatched dependencies, or silently drop support for the
+    project's language version.
 
-    Maintain your own API clients. A thin HTTP wrapper around a
-    well-documented REST API is less code than you think, gives you
-    full control over retry logic, timeout behavior, and error
+    Maintain the project's own API clients. A thin HTTP wrapper
+    around a well-documented REST API is less code than it sounds,
+    gives full control over retry logic, timeout behavior, and error
     handling, and does not depend on a third party to keep their
     PyPI or npm package current. The SDK is a convenience until the
     day it becomes a constraint — and that day arrives with no
-    warning, usually during an incident when you discover the SDK
-    does not expose the endpoint you need or silently swallows an
-    error you need to handle.
+    warning, usually during an incident, when it turns out the SDK
+    does not expose the endpoint the team needs or silently swallows
+    an error the team needs to handle.
 
 ## Error logging: two audiences, two messages
 
@@ -842,10 +843,10 @@ case, and the line will never be removed. A redaction processor in
 the logging pipeline is more reliable than a convention that depends
 on every engineer remembering the rule under pressure.
 
-**Audit your log output.** Periodically query the log stream for
+**Audit the log output.** Periodically query the log stream for
 patterns that look like PII — email-shaped strings, phone-number
 patterns, values in fields named `email`, `phone`, `address`, `ssn`.
-What you find will likely be surprising. The audit is the feedback
+What turns up will likely be surprising. The audit is the feedback
 loop that turns the redaction policy from aspirational to enforced.
 
 ## The logging hierarchy

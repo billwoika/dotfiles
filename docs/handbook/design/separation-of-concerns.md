@@ -357,7 +357,7 @@ with the cache as the source of truth.**
 The difference between a cache and a column is invalidation
 discipline. A cache has an explicit TTL or an explicit invalidation
 event. A column does not — it persists until something writes a new
-value, and nothing in the schema tells you when that should happen or
+value, and nothing in the schema says when that should happen or
 what computation produced the current value.
 
 The systems that get into trouble are not the ones that cache a
@@ -410,11 +410,12 @@ layers:
 ```
 
 The critical property: **the computation exists independently of the
-cache.** You can delete every cached value in the system and
-recompute them from the canonical function. You can run the canonical
-function against a customer record and compare it to the cached value
-to detect drift. You can change the policy logic in one place and
-know that the next invalidation cycle will propagate it everywhere.
+cache.** Every cached value in the system can be deleted and
+recomputed from the canonical function. The canonical function can
+run against a customer record and be compared to the cached value to
+detect drift. The policy logic can change in one place, with the
+certainty that the next invalidation cycle will propagate it
+everywhere.
 
 None of this is possible when the column *is* the answer and the
 computation is distributed across callbacks. That is not caching — it
@@ -432,8 +433,8 @@ The systems that fail at scale are not the ones that cache too little.
 They are the ones that cache without a canonical computation to
 invalidate against — because when the cache is wrong (and it will
 eventually be wrong), there is no way to make it right except by
-reading the code, tracing the callbacks, and hoping you found all the
-mutation paths. That is the position the `Customer` model is in. The
+reading the code, tracing the callbacks, and hoping every
+mutation path was found. That is the position the `Customer` model is in. The
 column is the cache, but there is no function to recompute it from,
 and no contract that says when it should be refreshed.
 

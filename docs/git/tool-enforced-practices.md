@@ -47,6 +47,10 @@ policy version-controlled and PR-reviewable.
 
 ### Reference lefthook.yml
 
+The maintained copy is `project/lefthook.yml.example` in the dotfiles,
+which [Bootstrapping a Project](../setup/guides/bootstrapping.md)
+walks through. The excerpt below shows the shape.
+
 ```yaml
 # lefthook.yml — commit at project root
 #
@@ -66,7 +70,7 @@ pre-commit:
 
     ruff:
       glob: "*.py"
-      run: uvx ruff check {staged_files}
+      run: uv run ruff check {staged_files}
 
     rubocop:
       glob: "*.rb"
@@ -81,7 +85,7 @@ pre-commit:
     # convention for "I'm leaving this in temporarily").
     no-do-not-commit:
       run: |
-        if git diff --cached | grep -E "DO NOT COMMIT"; then
+        if git diff --cached -- . ':(exclude)lefthook.yml' | grep -E "DO NOT COMMIT"; then
           echo "Found 'DO NOT COMMIT' in staged changes."
           exit 1
         fi
@@ -127,12 +131,12 @@ the project's one-time setup task in `mise.toml`:
 # In the project's mise.toml [tasks] section:
 [tasks.setup]
 description = "One-time project setup; run after `git clone`"
-run = """
-  mise install
-  lefthook install
-  bundle install
-  uv sync
-"""
+run = [
+  "mise install",
+  "lefthook install",
+  "rv ci",       # Ruby: gems from Gemfile.lock
+  "uv sync",     # Python: the .venv from uv.lock
+]
 ```
 
 Engineers run `mise run setup` (or `make setup` via the wrapper) once

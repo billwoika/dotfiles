@@ -367,8 +367,8 @@ reviewer fill in the rest. Either way, the team lead has created a
 team that cannot function without them — the opposite of the goal.
 
 The hardest version of this transition is learning to let code ship
-that you would have written differently but that is correct, clear,
-and maintainable. This feels like lowering your standards. It is
+that the lead would have written differently but that is correct,
+clear, and maintainable. This feels like lowering standards. It is
 not. It is recognizing that the team's standard is not the lead's
 personal standard — it is the standard the team can collectively
 sustain. A team that ships code at a level every member can maintain

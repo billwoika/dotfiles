@@ -12,9 +12,8 @@ disagree. The content here is rigorous but contestable. Every stance
 acknowledges where it is wrong or where the counter-position has
 merit.
 
-The distinction matters: Framework pages tell you what to do.
-Philosophy pages tell you how to think about decisions a linter
-cannot make for you.
+The distinction matters: Framework pages say what to do. Philosophy
+pages cover how to think about decisions a linter cannot make.
 
 ## Audience
 
@@ -65,7 +64,7 @@ some pages do it better than others. The shared discipline is:
 
 - **[Design Principles](design/index.md)** — the framework's position
   that patterns are tools, not goods, and the meta-skill of recognizing
-  which kind of separation problem you are facing.
+  which kind of separation problem is at hand.
 
 - **[Separation of Concerns](design/separation-of-concerns.md)** — the
   foundational vocabulary. What "concerns" means concretely, how mixed
@@ -126,7 +125,7 @@ some pages do it better than others. The shared discipline is:
 - **[Code Review](code-review.md)** — code review as a design
   conversation, not a gatekeeping exercise. The reviewer's dilemma:
   responsible for every line the team ships, but rewriting every commit
-  in your own image defeats the purpose of having a team. What to
+  in the reviewer's own image defeats the purpose of having a team. What to
   review (contracts and boundaries, design decisions, knowledge gaps)
   and what not to (style, preferences, mechanical changes). How to
   give reviews that teach, how to receive reviews without defensiveness,
@@ -150,8 +149,8 @@ some pages do it better than others. The shared discipline is:
 This section takes positions, but it's not a treatise. A few things
 that fall outside its scope:
 
-- **Comprehensive teaching of any pattern.** The pages assume you've
-  encountered the patterns in some form, even casually. They're about
+- **Comprehensive teaching of any pattern.** The pages assume the
+  reader has encountered the patterns in some form, even casually. They're about
   evaluation and application, not first-encounter introduction. Where a
   pattern is genuinely obscure, the page links to a recommended primary
   source.
@@ -165,7 +164,7 @@ that fall outside its scope:
   implementation of every pattern.
 - **Code style.** Naming conventions, line lengths, indentation —
   formatters and linters handle these. This section is about decisions
-  a linter can't make for you.
+  a linter can't make.
 
 ## Relationship to the Framework
 

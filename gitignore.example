@@ -13,13 +13,15 @@ Thumbs.db
 
 # ── Editor state ─────────────────────────────────────────────────────
 
-# VS Code: commit settings.json, extensions.json, launch.json, tasks.json
-# (the team-shared parts); ignore per-developer state below.
+# VS Code: commit settings.json, extensions.json, launch.json, tasks.json,
+# and project snippets (*.code-snippets), the team-shared parts; ignore
+# per-developer state below.
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 !.vscode/launch.json
 !.vscode/tasks.json
+!.vscode/*.code-snippets
 
 # JetBrains: see jetbrains/README.md for the full table.
 # Commit the team-shared parts; ignore per-developer state.
@@ -37,9 +39,9 @@ Thumbs.db
 .idea/httpRequests/
 .idea/replstate.xml
 
-# Some teams also want to gitignore .idea/dataSources.xml entirely;
-# uncomment if you don't want JetBrains data-source definitions in git
-# (the framework leans toward this for consistency with non-JetBrains users):
+# Committing .idea/dataSources.xml is the team's choice (see
+# docs/setup/guides/jetbrains/settings.md). Uncomment to keep data-source
+# definitions out of git, e.g. for teams that mix editors:
 # .idea/dataSources.xml
 
 # Vim/Neovim swap and undo

@@ -67,34 +67,48 @@ theme:
 # content out of the published site.
 nav:
   - Home: index.md
-  - Reference:
-    - reference/index.md
-    - 'Repository Structure': reference/repository.md
+  - Setup:
+    - setup/index.md
+    - 'Onboarding Runbook': setup/onboarding.md
     - 'Platform Setup':
-      - reference/platform-setup/index.md
-      - 'Disk and Partition Strategy': reference/platform-setup/disk-strategy.md
-      - 'Firmware Checklist': reference/platform-setup/firmware-checklist.md
-      - 'macOS': reference/platform-setup/macos.md
-      - 'Fedora': reference/platform-setup/fedora.md
-      - 'Debian / Ubuntu': reference/platform-setup/debian-ubuntu.md
-    - 'Firmware and UEFI':
-      - reference/firmware/index.md
-      - 'Hardware Topology': reference/firmware/hardware-topology.md
-      - 'ACPI': reference/firmware/acpi.md
-      - 'Secure Boot': reference/firmware/secure-boot.md
-      - 'Virtualization': reference/firmware/virtualization.md
-      - 'TPM': reference/firmware/tpm.md
-      - 'Storage': reference/firmware/storage.md
-      - 'USB and Thunderbolt': reference/firmware/usb.md
-      - 'PCI and PCIe': reference/firmware/pcie.md
-      - 'Power and Thermal': reference/firmware/power-thermal.md
-      - 'Boot Management': reference/firmware/boot-management.md
-      - 'GRUB': reference/firmware/grub.md
-      - 'Firmware Updates': reference/firmware/firmware-updates.md
-    - 'Onboarding Runbook': reference/onboarding.md
-    - 'Customization': reference/customization.md
-    - 'Test Suite': reference/test-suite.md
-    - 'Troubleshooting': reference/troubleshooting.md
+      - setup/platform-setup/index.md
+      - 'Disk and Partition Strategy': setup/platform-setup/disk-strategy.md
+      - 'Firmware Checklist': setup/platform-setup/firmware-checklist.md
+      - 'macOS': setup/platform-setup/macos.md
+      - 'Fedora': setup/platform-setup/fedora.md
+      - 'Debian / Ubuntu': setup/platform-setup/debian-ubuntu.md
+    - 'After Installation':
+      - setup/guides/index.md
+      - 'Text Editors and IDEs': setup/guides/editors-and-ides.md
+      - 'Choosing an IDE': setup/guides/choosing-an-ide.md
+      - 'VS Code':
+        - setup/guides/vscode/index.md
+        - 'Settings': setup/guides/vscode/settings.md
+        - 'Profiles': setup/guides/vscode/profiles.md
+        - 'Extensions': setup/guides/vscode/extensions.md
+        - 'Language Servers': setup/guides/vscode/language-servers.md
+        - 'Debugging': setup/guides/vscode/debugging.md
+        - 'Source Control': setup/guides/vscode/source-control.md
+        - 'Devcontainers': setup/guides/vscode/devcontainers.md
+      - 'JetBrains':
+        - setup/guides/jetbrains/index.md
+        - 'Applications': setup/guides/jetbrains/applications.md
+        - 'Settings': setup/guides/jetbrains/settings.md
+        - 'Plugins': setup/guides/jetbrains/plugins.md
+        - 'Code Intelligence': setup/guides/jetbrains/code-intelligence.md
+        - 'Debugging': setup/guides/jetbrains/debugging.md
+        - 'Source Control': setup/guides/jetbrains/source-control.md
+        - 'Devcontainers': setup/guides/jetbrains/devcontainers.md
+      - 'Debugging':
+        - setup/guides/debugging/index.md
+        - 'Terminal Debuggers': setup/guides/debugging/in-process.md
+        - 'The Client and the Wire': setup/guides/debugging/browser-and-network.md
+        - 'Observability': setup/guides/debugging/production.md
+      - 'Bootstrapping a Project': setup/guides/bootstrapping.md
+    - 'Repository Structure': setup/repository.md
+    - 'Customization': setup/customization.md
+    - 'Test Suite': setup/test-suite.md
+    - 'Troubleshooting': setup/troubleshooting.md
   - Framework:
     - 'Platform Portability': framework-platform-portability.md
     - 'Shell Environment':
@@ -151,6 +165,39 @@ nav:
     - 'Code Review': handbook/code-review.md
     - 'Technical Debt': handbook/technical-debt.md
     - 'Git Conventions': handbook/git-conventions.md
+    # Draft groups (see draft_docs below): served locally, never built.
+    - 'AI Governance':
+      - handbook/ai/index.md
+    - 'Leadership':
+      - handbook/leadership/index.md
+  - 'My Setup':
+    - my-setup/index.md
+  - Reference:
+    - reference/index.md
+    - 'Firmware and UEFI':
+      - reference/firmware/index.md
+      - 'Hardware Topology': reference/firmware/hardware-topology.md
+      - 'ACPI': reference/firmware/acpi.md
+      - 'Secure Boot': reference/firmware/secure-boot.md
+      - 'Virtualization': reference/firmware/virtualization.md
+      - 'TPM': reference/firmware/tpm.md
+      - 'Storage': reference/firmware/storage.md
+      - 'USB and Thunderbolt': reference/firmware/usb.md
+      - 'PCI and PCIe': reference/firmware/pcie.md
+      - 'Power and Thermal': reference/firmware/power-thermal.md
+      - 'Boot Management': reference/firmware/boot-management.md
+      - 'GRUB': reference/firmware/grub.md
+      - 'Firmware Updates': reference/firmware/firmware-updates.md
+
+# ── Draft sections ────────────────────────────────────────────────────────
+# Rendered by `mkdocs serve`, excluded from `mkdocs build` (and so never
+# deployed). Their nav entries are dropped from the build with an INFO
+# message, which --strict tolerates. Publish a section by deleting its
+# line here.
+draft_docs: |
+  handbook/ai/
+  handbook/leadership/
+  my-setup/
 
 # ── Markdown extensions ───────────────────────────────────────────────────
 # Material recommends these for the full feature set; the framework uses
@@ -192,6 +239,19 @@ plugins:
   - search:
       separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   - tags                                        # Tag-based navigation
+  - redirects:                                  # Old URLs from the 2026-11 Setup/Reference split
+      redirect_maps:
+        reference/onboarding.md: setup/onboarding.md
+        reference/repository.md: setup/repository.md
+        reference/customization.md: setup/customization.md
+        reference/test-suite.md: setup/test-suite.md
+        reference/troubleshooting.md: setup/troubleshooting.md
+        reference/platform-setup/index.md: setup/platform-setup/index.md
+        reference/platform-setup/disk-strategy.md: setup/platform-setup/disk-strategy.md
+        reference/platform-setup/firmware-checklist.md: setup/platform-setup/firmware-checklist.md
+        reference/platform-setup/macos.md: setup/platform-setup/macos.md
+        reference/platform-setup/fedora.md: setup/platform-setup/fedora.md
+        reference/platform-setup/debian-ubuntu.md: setup/platform-setup/debian-ubuntu.md
   # - mike  # Future: versioning. Add when there's actually a v2 to publish.
 
 # ── Custom CSS ────────────────────────────────────────────────────────────

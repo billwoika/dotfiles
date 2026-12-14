@@ -4,6 +4,7 @@
   "recommendations": [
     "biomejs.biome",
     "charliermarsh.ruff",
+    "ms-python.python",
     "Shopify.ruby-lsp",
     "tamasfe.even-better-toml",
     "ms-azuretools.vscode-docker",

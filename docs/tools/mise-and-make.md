@@ -24,8 +24,8 @@ pyenv) with a single tool that handles all of them. A project's
 
 ```toml
 # mise.toml at project root
+# Ruby is not listed: rv owns Ruby through .ruby-version.
 [tools]
-ruby = "3.3.4"
 python = "3.12.5"
 node = "22.8.0"
 bun = "1.1.27"

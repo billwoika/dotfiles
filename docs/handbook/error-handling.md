@@ -452,7 +452,7 @@ func processEnrollment(student Student, course Course) (*Enrollment, error) {
 Neither model is superior. The exception model trades visibility for
 expressiveness. The return-value model trades expressiveness for
 visibility. The framework's position is pragmatic: use the model
-your language provides, but understand its failure modes.
+the language provides, but understand its failure modes.
 
 In exception-based languages, the failure mode is unhandled
 exceptions — errors that propagate to the top of the stack and
@@ -597,7 +597,7 @@ suppression rule so it does not contribute to noise. An error that
 is known, tolerated, and still firing is an error that makes the
 next unknown error harder to see.
 
-**Budget your noise floor.** Set a threshold for the number of
+**Budget the noise floor.** Set a threshold for the number of
 tolerated errors per day, per service. When the count exceeds the
 budget, something has changed — either a new error is firing or a
 known error has increased in frequency. Both are worth
@@ -616,7 +616,7 @@ same discipline the
 [Technical Debt](technical-debt.md) page describes for deliberate
 debt.
 
-**Measure the cost of your error tracking.** Alert fatigue is not
+**Measure the cost of error tracking.** Alert fatigue is not
 just an attention problem — it is a resource problem. Error tracking
 and logging platforms charge by volume. An organization that
 generates thousands of known, tolerated, uninvestigated errors per

@@ -16,9 +16,14 @@ trim_trailing_whitespace = true
 indent_style             = space
 indent_size              = 2
 
-# Common code: 2-space indent
-[*.{rb,py,go,rs,kt,swift}]
+# Ruby: 2 spaces, as RuboCop expects
+[*.{rb,rake}]
 indent_size = 2
+
+# Python: 4 spaces, as PEP 8 and Ruff's formatter (indent-width = 4)
+# expect. Other languages follow their own formatter's default.
+[*.py]
+indent_size = 4
 
 [*.{js,jsx,ts,tsx,vue,svelte}]
 indent_size = 2
@@ -30,7 +35,7 @@ indent_size = 2
 [*.md]
 trim_trailing_whitespace = false
 
-# Makefiles MUST use real tabs (Section 7.2)
+# Makefiles must use real tabs
 [Makefile]
 indent_style = tab
 

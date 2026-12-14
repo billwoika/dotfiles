@@ -13,12 +13,12 @@ team in a shared vocabulary that requires no further explanation.
 
 The value of the OSI model is not its accuracy — real-world
 networking violates the layer boundaries constantly. Its value is the
-*heuristic*: when you think in layers, you can reason about which
-layer a problem belongs to, which layers are affected by a change,
-and which layers you can safely ignore. Without layers, every problem
+*heuristic*: thinking in layers makes it possible to reason about
+which layer a problem belongs to, which layers are affected by a
+change, and which layers can safely be ignored. Without layers, every problem
 is a system-wide investigation. With layers, most problems are
-scoped to one or two strata, and the interfaces between strata tell
-you where the problem crosses boundaries.
+scoped to one or two strata, and the interfaces between strata show
+where the problem crosses boundaries.
 
 Software development has this same structure. A web application is
 not a flat thing. It has infrastructure underneath it, data modeling
@@ -123,7 +123,7 @@ default nobody inspected is quietly outgrown.
 
 At the end of the day, data is the artifact of the behavior of the
 system. The application's logic — its conditionals, its workflows, its
-decision trees — exists only at runtime. You cannot audit what the
+decision trees — exists only at runtime. There is no auditing what the
 application "thought" during a particular request at a particular
 moment in time. The code may have changed since then. The
 configuration may have been different. The feature flag may have been
@@ -161,9 +161,9 @@ genuine value in developer productivity and code clarity for standard
 CRUD operations. It is a reason to understand what they cost and to
 be prepared to step below the abstraction when the cost matters.
 
-And when you step below the abstraction, what you find is SQL. The
-dynamics of `SELECT t1.column, t2.column FROM table1 t1 JOIN table2
-t2 ON t1.id = t2.fk` have remained not only consistent but nearly
+And below the abstraction is SQL. The dynamics of
+`SELECT t1.column, t2.column FROM table1 t1 JOIN table2 t2 ON t1.id = t2.fk`
+have remained not only consistent but nearly
 unchanged for decades. While application frameworks churn through
 annual major versions, while frontend libraries rise and fall in
 popularity cycles measured in months, while infrastructure platforms
@@ -787,7 +787,7 @@ trivial and the database does it unconditionally. Validating a
 complex, nested, variably-structured document against a set of rules
 that depend on the values within the document itself is
 exponentially more complex — and critically, the document store does
-not do it for you. The validation responsibility shifts entirely to
+none of it. The validation responsibility shifts entirely to
 the application layer, which means every write path must implement
 the validation, every write path must implement it correctly, and
 every write path must be kept in sync when the rules change.

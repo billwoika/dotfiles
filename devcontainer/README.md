@@ -39,27 +39,35 @@ $EDITOR .devcontainer/devcontainer.json   # adjust name, ports, extensions
 $EDITOR compose.yml                        # adjust services
 ```
 
-Then open the project in VS Code or Cursor. The editor will prompt you
-to "Reopen in Container."
+Then open the project in VS Code. It offers to **Reopen in Container**.
 
-## VS Code dotfiles setting
+Tools that `post-create.sh` uses (uv, bun) must be declared in the
+project's own `mise.toml`: the script runs before the engineer's
+dotfiles are installed, so the framework's global mise config is not
+yet present.
 
-For the dotfiles bootstrap to work inside the container, set this once
-in your editor's User-scope `settings.json`:
+## Dotfiles inside the container
+
+Each engineer sets this once in their VS Code **user** settings:
 
 ```json
 {
-  "dotfiles.repository": "github.com/yourusername/dotfiles",
-  "dotfiles.targetPath": "~/dotfiles",
-  "dotfiles.installCommand": "~/dotfiles/bootstrap.sh"
+  "dotfiles.repository": "github.com/yourusername/dotfiles"
 }
 ```
 
-The reference `devcontainer.json` also bind-mounts the host's
-`~/development/personal/repos/dotfiles` to `~/dotfiles` *inside* the
-container, which serves the same purpose for users who have the
-dotfiles checked out locally but haven't configured the editor
-setting. (The container keeps the flat `~/dotfiles` target on purpose:
-the `~/development` profile tree — git identity by path, per-profile
-mise configs — is a host concept with no meaning in a throwaway
-container home.)
+VS Code clones the repository into the container (to `~/dotfiles`, the
+default `dotfiles.targetPath`) after `postCreateCommand` finishes, and
+runs the first executable script it finds from `install.sh`,
+`install`, `bootstrap.sh`, `bootstrap`, `script/bootstrap`, `setup.sh`,
+`setup`, `script/setup`. This framework's `bootstrap.sh` is found
+automatically and is committed as executable, so no
+`dotfiles.installCommand` is needed.
+
+The template deliberately does not bind-mount a dotfiles checkout from
+the host. A committed `devcontainer.json` is shared by the whole team,
+and a bind mount of one engineer's path fails container creation for
+everyone whose machine lacks it.
+
+See [docs/setup/guides/vscode/devcontainers.md](../docs/setup/guides/vscode/devcontainers.md)
+for the full walkthrough.

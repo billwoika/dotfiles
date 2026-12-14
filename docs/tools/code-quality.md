@@ -37,6 +37,7 @@ select = [
   "C4",  # flake8-comprehensions
   "UP",  # pyupgrade
   "S",   # flake8-bandit (security)
+  "T10", # flake8-debugger: breakpoint(), pdb, ipdb calls left in code
 ]
 ignore = ["S101"]  # allow assert in tests
 

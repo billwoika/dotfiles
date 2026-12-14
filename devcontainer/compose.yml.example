@@ -4,14 +4,18 @@
 # Strategy: this file defines ONLY the services your application
 # depends on (Postgres, Redis, search, message brokers). The application
 # itself runs on the host via mise, connecting to these services via
-# the host-mapped ports. See framework Section 21.3.4 for the rationale.
+# the host-mapped ports. See docs/tools/containers.md, "Why services in
+# Compose, application on host", for the rationale.
+#
+# Ports are published on 127.0.0.1 only: these services use throwaway
+# credentials and should not be reachable from the network.
 
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
@@ -30,7 +34,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -47,7 +51,7 @@ services:
     profiles: ["search"]
     restart: unless-stopped
     ports:
-      - "9200:9200"
+      - "127.0.0.1:9200:9200"
     environment:
       discovery.type: single-node
       DISABLE_SECURITY_PLUGIN: "true"
@@ -60,8 +64,8 @@ services:
     profiles: ["tools"]
     restart: unless-stopped
     ports:
-      - "1025:1025"      # SMTP
-      - "8025:8025"      # Web UI
+      - "127.0.0.1:1025:1025"      # SMTP
+      - "127.0.0.1:8025:8025"      # Web UI
 
 volumes:
   postgres_data:

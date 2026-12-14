@@ -1,11 +1,12 @@
 # Reference Dockerfile.dev for devcontainers following this framework.
 # Copy to <project>/.devcontainer/Dockerfile.dev and adapt.
 #
-# Strategy: slim Debian base + non-root user + mise, with rv installed
+# Strategy: slim Debian stable (13, trixie) base + non-root user + mise,
+# with rv installed
 # directly. The project's own mise.toml then drives runtime installation
 # in post-create.sh.
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # Minimal system packages: build essentials, libsecret for keychain
 # parity, zsh as the user shell, sudo for the non-root user.
@@ -21,6 +22,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       sudo \
       zsh \
     && rm -rf /var/lib/apt/lists/*
+
+# JetBrains Remote Development mode only: the backend IDE that runs
+# inside the container needs these packages (JetBrains' Dev Container
+# prerequisites, mapped to Debian names; gcompat in that list is for
+# Alpine and is not needed on glibc). VS Code and JetBrains native mode
+# do not need them. Uncomment for a team that uses Remote Development.
+# Guide: docs/setup/guides/jetbrains/devcontainers.md
+#
+# RUN apt-get update && apt-get install -y --no-install-recommends \
+#       libfreetype6 \
+#       libxext6 \
+#       libxi6 \
+#       libxrender1 \
+#       libxtst6 \
+#       procps \
+#       unzip \
+#     && rm -rf /var/lib/apt/lists/*
 
 # Create the vscode user. UID 1000 commonly matches the host user on
 # Linux; on macOS the bind mount semantics differ and UID alignment
@@ -41,11 +59,10 @@ RUN curl https://mise.run | sh
 
 ENV PATH="/home/$USERNAME/.local/bin:/home/$USERNAME/.local/share/mise/shims:$PATH"
 
-# Install rv for Ruby management. Pinning the install URL to the latest
-# release is acceptable for local dev; production images should pin a
-# specific rv version.
-RUN curl --proto '=https' --tlsv1.2 -LsSf \
-      https://github.com/spinel-coop/rv/releases/latest/download/rv-installer.sh | sh
+# Install rv for Ruby management, using the installer from rv's README.
+# Tracking the latest release is acceptable for local dev; production
+# images should pin a specific rv version.
+RUN curl --proto '=https' --tlsv1.2 -LsSf https://rv.dev/install | sh
 
-# Container stays alive; VS Code attaches to it.
+# Container stays alive; the editor attaches to it.
 CMD ["sleep", "infinity"]

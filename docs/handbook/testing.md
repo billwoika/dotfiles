@@ -393,7 +393,7 @@ order — which it is free to do unless the query includes an `ORDER
 BY`. The second test fails if another test in the suite creates an
 active customer and database cleaning is imperfect.
 
-Choose the matcher that tests the property you care about:
+Choose the matcher that tests the property that matters:
 
 ```ruby
 # Order-independent membership
@@ -454,8 +454,8 @@ job enqueue and job behavior separately.
 ### Time-dependent behavior
 
 Features that depend on the passage of time are the testing
-equivalent of a load-bearing wall — you do not appreciate how much
-depends on it until you try to move it.
+equivalent of a load-bearing wall — nobody appreciates how much
+depends on it until someone tries to move it.
 
 Promotions that expire after 30 days. Trial periods. Rate limiters.
 Enrollment windows. Token expiration. Invoice generation that runs
@@ -626,7 +626,7 @@ Coverage tools are great. Keep the badge in the README. Measure what
 is covered and what is not. Use the report to identify untested code
 paths, dead branches, and modules that have never been exercised by
 the test suite. Coverage data is genuinely useful as a *diagnostic
-tool* — it tells you where the gaps are.
+tool* — it shows where the gaps are.
 
 Coverage data is considerably less useful as a *gate*.
 

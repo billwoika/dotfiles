@@ -462,7 +462,7 @@ and built-in volume management — all in a single, integrated stack.
   This means:
     - ZFS modules must be rebuilt on every kernel update.
     - Secure Boot requires MOK enrollment for the ZFS module (see
-      the [Secure Boot](../firmware/secure-boot.md) page).
+      the [Secure Boot](../../reference/firmware/secure-boot.md) page).
     - Some distributions (Ubuntu) provide pre-built ZFS packages;
       others require manual installation.
 - **Memory hunger.** ZFS's ARC wants RAM. On current OpenZFS for Linux
@@ -562,7 +562,7 @@ choice for parity-based redundancy.
 
 Firmware-assisted RAID (Intel RST, AMD RAIDXpert) uses the SATA
 controller's RAID capabilities. As discussed in the
-[Storage](../firmware/storage.md) page, firmware RAID on Linux is
+[Storage](../../reference/firmware/storage.md) page, firmware RAID on Linux is
 problematic — the Linux kernel does not have native drivers for
 most firmware RAID controllers, and the RAID is effectively managed
 by a driver rather than the firmware itself.
@@ -730,7 +730,7 @@ the LUKS container.
 
 LVM under LUKS is the standard layout for development workstations.
 TPM-based automatic unlocking (see the
-[TPM page](../firmware/tpm.md)) eliminates the passphrase prompt
+[TPM page](../../reference/firmware/tpm.md)) eliminates the passphrase prompt
 while maintaining encryption at rest.
 
 ## Questions to ask

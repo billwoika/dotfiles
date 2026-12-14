@@ -221,10 +221,10 @@ import, no copy, no promotion ceremony.
 The criticism of layered architecture is valid: it separates code by
 technical role rather than by domain concept, which means understanding
 a feature requires visiting multiple directories. This is a real cost.
-But it is a cost paid at read time — you navigate across directories
-to understand a feature — in exchange for a benefit at write time: you
-never create invisible coupling, you never duplicate shared code, and
-you never face the "where does this go?" question.
+But it is a cost paid at read time — understanding a feature means
+navigating across directories — in exchange for a benefit at write
+time: no invisible coupling, no duplicated shared code, and no
+"where does this go?" question.
 
 ### Hexagonal architecture
 
@@ -275,7 +275,7 @@ itself — it is the strict dependency rule. Code in `core/` never
 imports from `adapters/` or `ui/`. Dependencies point inward. This
 means the business logic is testable without a database, without an
 HTTP client, without Vue. The file structure enforces this rule
-visually: if you see an import from `adapters/` inside `core/`, it is
+visually: an import from `adapters/` inside `core/` is
 wrong, and it is obvious.
 
 The cost is real: for a small application, this is ceremony. A CRUD
@@ -368,7 +368,7 @@ on the structural properties that matter:
    coupling visible and intentional rather than accidental.
 
 3. **Location is deterministic.** Given a piece of code and a
-   description of what it does, the file structure tells you where it
+   description of what it does, the file structure says where it
    belongs. Two engineers, asked independently, should give the same
    answer.
 
@@ -402,7 +402,7 @@ it will fail with all of them.**
 
 The baseline discipline is not exotic:
 
-**Right-size your files.** A 2,000-line component or a 40-method
+**Right-size files.** A 2,000-line component or a 40-method
 service class is a problem in any file structure. When a file grows
 past the point where its purpose can be stated in a sentence, split
 it. The specific threshold does not matter; the habit of splitting
@@ -426,7 +426,7 @@ per module. When a utility file grows to contain twelve unrelated
 helper functions, the file structure is no longer communicating
 anything — it is a junk drawer with a label.
 
-**Use source control as your safety net.** Engineers hoard code —
+**Use source control as the safety net.** Engineers hoard code —
 commented-out alternatives, unused feature flags, defensive copies of
 functions they are refactoring — because deleting feels risky. Source
 control eliminates this risk entirely. Every deleted line is
@@ -562,13 +562,13 @@ What exists instead of rules are strategies learned through practice:
   different stakeholders, they belong on opposite sides of a boundary.
   This is Separation of Concerns applied to spatial organization.
 
-- **Draw contracts at trust boundaries.** Where data enters your
+- **Draw contracts at trust boundaries.** Where data enters a
   module from outside — user input, API responses, event payloads,
-  function arguments from code you do not control — validate it.
-  Inside the boundary, trust your own invariants. This avoids the
+  function arguments from code the module does not control — validate
+  it. Inside the boundary, trust the module's own invariants. This avoids the
   defensive programming trap of validating everything everywhere.
 
-- **Let the system tell you where the seams are.** The files that
+- **Let the system show where the seams are.** The files that
   change together in version control are probably inside the same
   boundary. The files that change independently are probably on
   opposite sides of one. The import that keeps breaking when
@@ -637,9 +637,9 @@ as an iterative one, swap a dependency for a faster alternative — none
 of this is visible to the outside, none of it breaks callers, none of
 it requires coordinated changes across the codebase.
 
-The moment a design pushes you to pry open the internals of a
+The moment a design pushes an engineer to pry open the internals of a
 self-contained module — to reach past its interface and depend on how
-it works rather than what it promises — you are introducing coupling
+it works rather than what it promises — it is introducing coupling
 where none should exist. This is not a judgment call. It is not a
 trade-off to be evaluated. If the boundary was correctly drawn and the
 contract is sufficient, reaching past it is always wrong. If the
@@ -925,8 +925,8 @@ was designed for."
 4. How many near-duplicate files exist in different directories? Each
    pair is a copy-paste decision that will produce divergent behavior
    over time.
-5. For each module in the system: can you state what its boundary is
-   and what contract it offers to consumers? If not, the module has
+5. For each module in the system: can its boundary, and the contract
+   it offers to consumers, be stated? If not, the module has
    no boundary — it is an open surface that anything can depend on in
    any way.
 6. When a contract between two modules last changed, did the consumers

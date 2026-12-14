@@ -27,7 +27,8 @@ of which `.idea/` files to commit and which to gitignore. The summary:
 | `.idea/usage.statistics.xml` | **No** | Per-developer telemetry |
 | `.idea/dictionaries/` | **No** | Per-developer spell check |
 | `.idea/shelf/` | **No** | Per-developer stash |
-| `.idea/dataSources.local.xml` | **No** | Saved DB credentials |
+| `.idea/dataSources.xml` | Team's choice | Development connections; see below |
+| `.idea/dataSources.local.xml` | **No** | Per-developer data source state |
 | `.idea/sqlDataSources.xml` | **No** | Cached schema metadata |
 | `.idea/dataSources/` | **No** | Per-data-source state |
 
@@ -49,15 +50,22 @@ cp ~/development/personal/repos/dotfiles/jetbrains/runConfigurations/*.xml .idea
 
 ## On `dataSources.xml`
 
-The framework's recommendation is to gitignore **all** of `.idea/dataSources*`
-and document database connections in a project `db/README.md` (see
-docs/tools/editors.md). This is more portable across editors and reduces the
-risk of accidentally leaking connection details.
+Committing `.idea/dataSources.xml` is left to each team. Committing it
+gives JetBrains users the development database connections on clone;
+ignoring it and documenting connections in a project `db/README.md`
+is more portable for teams that mix editors.
 
-Some teams prefer to commit a sanitized `.idea/dataSources.xml` for the
-local development database (host=localhost, no credentials) — that's a
-defensible choice. If you do, make sure the `dataSources.local.xml`
-that holds the credentials is rigorously gitignored.
+Either way:
+
+- Never commit `.idea/dataSources.local.xml` or `.idea/dataSources/`
+  (per-developer and cached state); `gitignore.example` ignores both.
+- A committed `dataSources.xml` holds development connections only.
+  Passwords go to the system password store or KeePass, except a
+  password written into a JDBC URL, which is saved with the URL.
+- Keep production connections global or in DataGrip, never in a
+  project file.
+
+See docs/setup/guides/jetbrains/settings.md for the full discussion.
 
 ## Run Configurations as Documentation
 

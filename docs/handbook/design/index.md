@@ -6,7 +6,7 @@ scales: **what code belongs together, and what code belongs apart?**
 Most of the design patterns engineers learn — factory, dependency
 injection, adapter, strategy, repository — are answers to specific
 versions of this question. The pattern is the tool; the underlying skill
-is recognizing *which kind of separation problem* you're facing and
+is recognizing *which kind of separation problem* is at hand and
 matching it to the right tool.
 
 This section is organized around that meta-skill. Each page introduces a
@@ -92,14 +92,15 @@ One page from the original outline has been promoted:
 
 ## How to read this section
 
-If you're encountering these patterns for the first time, the pages
-read in order. Separation of Concerns establishes vocabulary; Locality
+For a reader encountering these patterns for the first time, the
+pages read in order. Separation of Concerns establishes vocabulary; Locality
 applies it to spatial organization and boundaries; Decoupling Patterns
 covers the mechanical tools and the design disciplines that enforce
 them; the Metaprogramming Trap is a necessary aside before continuing;
 Value Types applies the thinking to data.
 
-If you already know the patterns, jump to the relevant page directly.
+A reader who already knows the patterns can jump to the relevant page
+directly.
 Each page follows a consistent structure: a concrete problem statement,
 the consequences of ignoring it, the principle and patterns that
 address it, when to apply them, and — with equal weight — when not to.
@@ -109,7 +110,7 @@ address it, when to apply them, and — with equal weight — when not to.
 It's not a comprehensive treatment of design patterns. The Gang of Four
 book (*Design Patterns*, Gamma et al.) and Fowler's *Patterns of
 Enterprise Application Architecture* are the canonical references; this
-section assumes you'll consult them when you want depth.
+section assumes readers consult them for depth.
 
 It's not a position on system-level architecture. Microservices, event
 sourcing, CQRS, distributed system patterns — those are context-
@@ -118,5 +119,5 @@ a specific system in mind.
 
 It's not a treatise. The framework's position is that patterns are tools
 to be evaluated, not orthodoxies to be defended. The pages reflect that
-stance: opinionated, but more interested in helping you decide than in
-declaring what's correct.
+stance: opinionated, but more interested in helping a reader decide
+than in declaring what's correct.

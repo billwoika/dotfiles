@@ -162,7 +162,7 @@ professional. If adopting, the framework can enforce the format via
 This is the most contested decision in git workflow. The framework's
 recommended position, defensible but not universal:
 
-- **Rebase your feature branch onto master before merging.** Keeps the
+- **Rebase the feature branch onto master before merging.** Keeps the
   feature's commits on top of the master timeline, no merge commit
   pollution, `git log --oneline` stays linear and scannable.
 - **Squash on merge if a feature branch has more than ~3 commits**
@@ -172,7 +172,7 @@ recommended position, defensible but not universal:
   itself for archaeology.
 - **Don't rebase shared branches.** If two engineers are working on
   the same feature branch, rebasing it under them is a sin. Rebase
-  only branches you own.
+  only branches with a single owner.
 - **Don't rebase master.** This is enforced by
   [branch protection](../git/tool-enforced-practices.md#branch-protection-via-gh-cli).
 
@@ -242,10 +242,10 @@ thoughtfully.
 
 ### Self-review
 
-The single highest-leverage practice: **review your own PR before
+The single highest-leverage practice: **self-review the PR before
 asking anyone else to.** Look at the diff in the PR view (not the
 local diff — the PR view shows what reviewers see). Catch the obvious
-issues. Add inline comments to your own PR explaining non-obvious
+issues. Add inline comments to the PR explaining non-obvious
 choices, so reviewers don't have to ask. This catches roughly half of
 the issues a reviewer would have raised, and shows respect for the
 reviewer's time.
@@ -260,15 +260,15 @@ reviewer's time.
   an attack on the work. Engineers who get defensive about review
   feedback get less of it, and produce worse code as a result.
 - **Push back when warranted.** If a reviewer is wrong or asking for
-  something you have a strong reason to disagree with, say so. Reviews
+  something there is a strong reason to disagree with, say so. Reviews
   are a conversation, not a checklist.
 
 ### As a reviewer
 
 - **Review for correctness, not style.** Style should be enforced by
-  formatters (biome, ruff, rubocop). If you find yourself commenting
-  on whitespace or naming conventions a formatter could catch, the
-  formatter is misconfigured.
+  formatters (biome, ruff, rubocop). When a reviewer finds themselves
+  commenting on whitespace or naming conventions a formatter could
+  catch, the formatter is misconfigured.
 - **Distinguish blocking comments from suggestions.** Use prefixes:
   `nit:` for non-blocking style suggestions, `q:` for questions that
   don't require changes, no prefix for blocking concerns. The author
@@ -288,9 +288,9 @@ need different depths. Calibrate based on:
 
 - **Risk.** Production payment processing gets line-by-line review;
   documentation typo fixes get a 30-second skim.
-- **Familiarity.** Code in your area of expertise reviews faster; code
-  in unfamiliar territory takes longer because you're learning while
-  reviewing.
+- **Familiarity.** Code in the reviewer's area of expertise reviews
+  faster; code in unfamiliar territory takes longer because the
+  reviewer is learning while reviewing.
 - **Author seniority.** A junior engineer's PR may benefit from
   detailed feedback; a senior engineer's PR may not need any.
 
@@ -299,7 +299,7 @@ for what kinds of changes. "Two LGTMs" is not an answer; "two LGTMs
 for production-affecting changes, one LGTM for internal-only changes,
 self-merge for documentation" is.
 
-## When you make a mistake
+## Recovering from mistakes
 
 Git is forgiving. The reflog (`git reflog`) records every commit
 operation — including ones that "discarded" commits. Almost any
@@ -308,11 +308,11 @@ mistake can be undone within 30 days.
 - **Pushed to the wrong branch?** Force-push the original state back
   (using `--force-with-lease`, never `--force`). The framework's
   `gpushf` [alias](../shell-environment/aliases.md) does this safely.
-- **Reset a branch you didn't mean to?** `git reflog` shows the
+- **Reset a branch by mistake?** `git reflog` shows the
   pre-reset SHA. `git reset --hard <sha>` restores it.
-- **Deleted a branch you wanted?** `git reflog` shows the branch's
+- **Deleted a branch that was still needed?** `git reflog` shows the branch's
   last position. Re-create with `git checkout -b <branch> <sha>`.
-- **Committed credentials?** Don't try to rewrite history yourself —
+- **Committed credentials?** Don't try to rewrite history alone —
   the credentials are already on every clone of the repo. Rotate the
   credentials immediately; the rewrite is secondary cleanup.
 
@@ -328,7 +328,8 @@ how mistakes become disasters.
 - **Specific vendor issue-tracker workflow integration.** Each
   team's project management is too specific.
 - **Release branch strategy.** Some teams need long-lived release
-  branches; most don't. If you do, document yours separately.
+  branches; most don't. A team that does documents its strategy
+  separately.
 - **Hotfix process.** Closely tied to release strategy and
   team-specific.
 - **Trunk-based development vs GitFlow vs OneFlow.** Religious topic;

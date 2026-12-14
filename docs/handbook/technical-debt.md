@@ -2,8 +2,8 @@
 
 ## The definition problem
 
-Technical debt is a bit like the legal definition of obscenity — you
-know it when you see it. The term is one of the most overloaded in
+Technical debt is a bit like the legal definition of obscenity:
+recognized on sight. The term is one of the most overloaded in
 the industry. It is used to mean "code I didn't write," "code I wrote
 last week that I'd write differently today," "a decision that was
 correct at the time and is now costing us," and "code that another
@@ -12,7 +12,7 @@ treating them as the same thing makes the term useless for the
 conversation it was coined to enable.
 
 Ward Cunningham's original metaphor was financial: debt is a
-deliberate trade-off where you borrow against the future to ship in
+deliberate trade-off that borrows against the future to ship in
 the present, knowing that the interest payments will come due. The
 metaphor is useful precisely because it implies intentionality,
 awareness, and an obligation to repay. What the industry has done
