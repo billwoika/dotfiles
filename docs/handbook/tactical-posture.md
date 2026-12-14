@@ -24,8 +24,8 @@ locally correct and globally destabilizing.
 
 This is the tactical posture: **understand the global context before
 making the local change.** Not because the global context is always
-relevant — often it is not. But because you cannot know whether it is
-relevant until you have looked.
+relevant — often it is not. But because there is no knowing whether it
+is relevant until someone has looked.
 
 ## The propagation problem
 
@@ -158,18 +158,18 @@ The opposite failure mode is equally dangerous: the engineer who
 understands the global context *too well* and attempts to fix
 everything at once.
 
-The impulse is familiar. You are asked to fix a bug in a function.
-You open the function and discover that it is poorly structured — the
+The impulse is familiar. An engineer is asked to fix a bug in a
+function, opens it, and discovers that it is poorly structured — the
 naming is inconsistent, the error handling is incomplete, the
-function does three things that should be three functions. You also
-notice that the module the function lives in has the same problems.
+function does three things that should be three functions. The module
+the function lives in has the same problems.
 And the module next to it. And the service that calls both.
 
-The responsible thing to do, your instincts say, is to fix the
-structural problems while you are here. Refactor the function.
+The responsible thing to do, instinct says, is to fix the structural
+problems while the file is open. Refactor the function.
 Rename the variables. Extract the helpers. Clean up the module. Fix
 the service's interface. Ship a clean, well-structured change that
-addresses the bug and leaves the code better than you found it.
+addresses the bug and leaves the code better than it was found.
 
 The problem is scope. The refactoring that started as a bug fix now
 touches forty files across three modules. The diff is a thousand
@@ -310,9 +310,9 @@ continue to accumulate. The engineer who does this is not being
 difficult. They are protecting the system from the compounding cost
 of deferred understanding.
 
-This is what separates an engineer from a linter. A linter can tell
-you that a function is too long, a variable is unused, a type is
-mismatched. It cannot tell you that the function's behavior is
+This is what separates an engineer from a linter. A linter can report
+that a function is too long, a variable is unused, a type is
+mismatched. It cannot report that the function's behavior is
 depended on by a partner integration, that the variable was left
 unused because the feature it served is being relaunched next
 quarter, that the type mismatch is intentional because the upstream
@@ -332,17 +332,16 @@ the dependency graph are tools. Using them before writing code is not
 slowness — it is due diligence.
 
 **Before adding code, consider how it will propagate.** Every
-function you write will be called from places you did not anticipate.
-Every class you define will be subclassed or composed in ways you did
-not design for. Every API you expose will be consumed by clients you
-have not met. Write code as though someone will depend on its
+function will be called from places its author did not anticipate.
+Every class will be subclassed or composed in ways it was not designed
+for. Every API will be consumed by clients its author has not met. Write code as though someone will depend on its
 behavior, because they will.
 
 **Before shipping, ask what the behavioral delta is.** Not the diff —
 the behavioral delta. What does the system do differently after this
-change than it did before? If you cannot state the behavioral delta
-in a sentence, you do not understand the change well enough to ship
-it.
+change than it did before? An engineer who cannot state the
+behavioral delta in a sentence does not understand the change well
+enough to ship it.
 
 **Scope changes to what is needed.** Fix the bug. Ship it. Come back
 for the cleanup. The most common source of production incidents from
@@ -362,18 +361,18 @@ means. That is the domain of linters, not engineers.
 ## Questions to ask
 
 1. Before making a change: who calls this code, and what do they
-   assume about its behavior? If you do not know, find out before
+   assume about its behavior? If that is unknown, find out before
    writing.
 2. Before adding a feature: if this proof of concept becomes
    permanent (and it will), is the design sound enough to support
    that? If not, either invest in the design now or make the
    temporary nature explicit and enforceable.
-3. Before shipping: can you state in one sentence what the system
-   does differently after this change? If not, the change is larger
-   or more complex than you think.
+3. Before shipping: can the system's new behavior be stated in one
+   sentence? If not, the change is larger or more complex than it
+   appears.
 4. Before bundling: does this change contain exactly one intention? If
    it contains a bug fix and a refactoring, separate them. Each
    intention should be independently reviewable and revertable.
-5. Before optimizing: do you understand the business context of the
-   code you are changing? A technically correct change that violates a
-   business rule is a bug, not an optimization.
+5. Before optimizing: what business context does this code serve?
+   A technically correct change that violates a business rule is a
+   bug, not an optimization.

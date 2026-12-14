@@ -20,8 +20,8 @@ There is a predictable arc in an engineer's relationship with
 metaprogramming. It usually starts when someone encounters Ruby's
 `method_missing`, Python's `__getattr__`, or a decorator that
 rewrites a class at import time. The first reaction is legitimate
-excitement — this is genuinely powerful, and the things you can
-accomplish with a few lines of metaprogramming are remarkable.
+excitement — this is genuinely powerful, and what can be
+accomplished with a few lines of metaprogramming are remarkable.
 
 A junior developer who has just learned these patterns starts seeing
 opportunities everywhere. A class that wraps an API could generate its
@@ -298,5 +298,5 @@ extend it without guidance — is the metaprogrammed version actually
 better? Or is it an exercise in capability that prioritizes the
 author's satisfaction over the team's productivity?
 
-The question is not whether you *can* write it. The question is
-whether you *should*.
+The question is not whether it *can* be written. The question is
+whether it *should* be.

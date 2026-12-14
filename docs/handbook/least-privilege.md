@@ -88,8 +88,8 @@ a small step toward unknown unknowns. The aggregate effect is an
 organization where the people who build the software cannot see the
 software they are building.
 
-The IAM paradox makes this worse: to request access, you must know
-what to request. To know what to request, you need enough visibility
+The IAM paradox makes this worse: requesting access requires knowing
+what to request. Knowing what to request requires enough visibility
 to understand what exists. When that visibility is itself gated behind
 access controls, the engineer cannot even articulate which permissions
 they need. They are locked out of the information required to
@@ -325,7 +325,7 @@ where the position breaks down:
 
 The principle is not "all access, all the time." The principle is:
 *default to visibility, restrict where the risk is real, and measure
-the cost of restriction as carefully as you measure the cost of
+the cost of restriction as carefully as the cost of
 access.*
 
 ## Working within the system
@@ -381,7 +381,7 @@ role. An engineer who has been granted access to twelve repositories
 without incident is a lower-risk approval for the thirteenth than an
 engineer requesting their first. Build the pattern deliberately.
 
-### Document what you find
+### Document what turns up
 
 When access is granted and the work reveals something useful —
 a dependency nobody knew about, a service marked as retired that is

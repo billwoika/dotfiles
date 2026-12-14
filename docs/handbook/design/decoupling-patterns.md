@@ -541,7 +541,7 @@ def calculate_fee(order, method):
 The dispatch table is still manually maintained, but the dispatch is
 data rather than control flow. Adding a new entry is adding a line to
 a dictionary, not adding a branch to a function. The dictionary is
-inspectable, iterable, and testable as data — you can verify at
+inspectable, iterable, and testable as data — it can be verified at
 startup that every registered payment method has a corresponding fee
 calculator.
 
@@ -1084,15 +1084,15 @@ the design *is* simple — each component does one thing, receives what
 it needs, and is agnostic to how those needs are fulfilled.
 
 This reinforces strict boundaries in a way that no other practice
-does. If a dependency's internal state starts to become part of your
-implementation — if you find yourself checking the database's
+does. If a dependency's internal state starts to become part of a
+component's implementation — if the code checks the database's
 auto-increment counter, or relying on the event bus's ordering
 guarantee, or depending on the receipt sender's retry logic — the
 in-memory substitute surfaces the violation immediately. The test
 fails not because the test is wrong but because the code has reached
 past a boundary.
 
-It also promotes idempotency naturally. When your component receives
+It also promotes idempotency naturally. When a component receives
 its dependencies rather than reaching for global state, it is less
 tempted to depend on *where* in a sequence it runs. It processes the
 order it is given, records the transaction it is told to record,

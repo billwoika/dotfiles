@@ -197,7 +197,7 @@ The framework's position: **every codebase that survives past its
 first author is a system.** The linter is not enforcing someone's
 taste. The linter is ensuring that codified behavior reflects the
 mutually agreed-upon standards that allow a codebase to function as a
-system that others understand as well as you do.
+system that others understand as well as its author does.
 
 Soldiers wear uniforms on purpose. Not because the uniform is more
 correct than plainclothes, but because a group that looks the same can

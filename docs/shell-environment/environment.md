@@ -50,12 +50,13 @@ REDIS_URL     = "redis://localhost:6379/0"
 PROJECT_ROOT  = "{{config_root}}"
 PROJECT_NAME  = "{{config_root | basename}}"
 
-# File-based values
-_.file = ".env"                  # loads .env from the project root
-_.file = [".env", ".env.local"]  # multiple, later ones override
+# File-based values: one file, or several where later ones override
+# (_.file = ".env" for a single file)
+_.file = [".env", ".env.local"]
 
-# Python venv auto-activation
-_.python.venv = { path = ".venv", create = true }
+# No Python venv entry: the framework's global mise config sets
+# python.uv_venv_auto = "create|source", which creates and activates
+# the .venv of any uv project (one with a uv.lock) on cd.
 
 # PATH additions (project-local bins)
 _.path = ["./bin", "./scripts"]

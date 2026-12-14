@@ -199,7 +199,7 @@ function deactivate(customer: Customer) {
 
 The enum adds two properties the union type does not have: the values
 are referenced by name rather than by literal (no string comparison
-anywhere in the business logic), and the enum is iterable (you can
+anywhere in the business logic), and the enum is iterable (code can
 enumerate all valid statuses for a dropdown, a validation check, or a
 migration). The trade-off is verbosity — `CustomerStatus.Active`
 instead of `"active"` — but the verbosity is self-documenting, and
@@ -407,7 +407,7 @@ the shape. From this point forward, every function that receives a
 function is the single location where raw data becomes typed data,
 and it is the only place where a cast is justified.
 
-**Define what you mean.** Do not define `type CustomerStatus =
+**Define what is meant.** Do not define `type CustomerStatus =
 "pending" | "active" | "archived"` and then declare a field as
 `status: string`. The union type exists to restrict the value space.
 Widening it back to `string` discards the restriction and reintroduces
