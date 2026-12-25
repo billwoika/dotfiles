@@ -385,6 +385,6 @@ splitting work that takes longer than a branch should live.
   Development and Testing Environments (forthcoming), covers the
   problem and the alternatives.
 
-The next page, Pull Requests and Code Hosts (forthcoming), covers
+The next page, [Pull Requests and Code Hosts](code-hosts.md), covers
 where these strategies are enforced: the review, the checks, and the
 merge button.

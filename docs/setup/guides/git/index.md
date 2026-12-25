@@ -417,7 +417,7 @@ The pages that follow are being published one at a time.
 - **[Branching Strategies](branching-strategies.md)**: trunk-based development,
   GitHub flow, GitLab flow, Git flow, and release branches compared,
   and the framework's default.
-- **Pull Requests and Code Hosts** (forthcoming): what a pull
+- **[Pull Requests and Code Hosts](code-hosts.md)**: what a pull
   request is, and how GitHub, GitLab, Bitbucket, and Gitea differ.
 - **Self-Hosting Gitea** (forthcoming): running a private code host
   securely and usefully.

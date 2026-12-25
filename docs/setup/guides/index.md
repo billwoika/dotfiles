@@ -141,6 +141,10 @@ reader who already uses it gets the framework-specific details.
   release branches from their primary sources, two comparison
   tables, how to choose, and the framework's default with the cases
   where it is wrong.
+- **[Pull Requests and Code Hosts](git/code-hosts.md)**: what a pull
+  request is, branches versus forks, the rules worth enforcing, and
+  GitHub, GitLab, Bitbucket Cloud, and Gitea compared by vocabulary,
+  merge methods, and what each can enforce.
 
 ### Bootstrapping
 

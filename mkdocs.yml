@@ -110,6 +110,7 @@ nav:
         - 'Rewriting and Recovering': setup/guides/git/rewriting.md
         - 'Worktrees': setup/guides/git/worktrees.md
         - 'Branching Strategies': setup/guides/git/branching-strategies.md
+        - 'Pull Requests and Code Hosts': setup/guides/git/code-hosts.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md
