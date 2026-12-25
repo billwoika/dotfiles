@@ -117,6 +117,14 @@ reader who already uses it gets the framework-specific details.
   Datadog, OpenTelemetry and `traceparent`, the incident flow, and
   sampling, cardinality, cost, and personal data.
 
+### Git
+
+- **[How Git Works](git/index.md)**: the object store, why commits
+  are snapshots named by their content, branches and `HEAD` as
+  pointers, the index, remotes and remote-tracking branches, and why
+  committed work is hard to lose. More pages in this group are
+  forthcoming.
+
 ### Bootstrapping
 
 - **[Bootstrapping a Project](bootstrapping.md)**: a worked example

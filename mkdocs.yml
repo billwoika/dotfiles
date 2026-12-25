@@ -104,6 +104,8 @@ nav:
         - 'Terminal Debuggers': setup/guides/debugging/in-process.md
         - 'The Client and the Wire': setup/guides/debugging/browser-and-network.md
         - 'Observability': setup/guides/debugging/production.md
+      - 'Git':
+        - setup/guides/git/index.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md
