@@ -136,6 +136,11 @@ reader who already uses it gets the framework-specific details.
   worktree shares and what it does not, where to put them, what a
   new one is missing, cleaning up, and when a stash or a second
   clone fits better.
+- **[Branching Strategies](git/branching-strategies.md)**:
+  trunk-based development, GitHub flow, GitLab flow, Git flow, and
+  release branches from their primary sources, two comparison
+  tables, how to choose, and the framework's default with the cases
+  where it is wrong.
 
 ### Bootstrapping
 

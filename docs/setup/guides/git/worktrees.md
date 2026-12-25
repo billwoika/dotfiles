@@ -229,6 +229,6 @@ In both, the git identity, signing, and hooks are the same as in
 the main checkout, for the reason given
 [above](#where-to-put-them).
 
-The next page, Branching Strategies (forthcoming), moves from one
+The next page, [Branching Strategies](branching-strategies.md), moves from one
 engineer's repository to a team's: how branches are named, how long
 they live, and how they reach production.

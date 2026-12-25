@@ -414,7 +414,7 @@ The pages that follow are being published one at a time.
   interactive rebase, reset, revert, and the reflog.
 - **[Worktrees and Parallel Work](worktrees.md)**: several checkouts
   of one repository, and when a stash or a second clone fits better.
-- **Branching Strategies** (forthcoming): trunk-based development,
+- **[Branching Strategies](branching-strategies.md)**: trunk-based development,
   GitHub flow, GitLab flow, Git flow, and release branches compared,
   and the framework's default.
 - **Pull Requests and Code Hosts** (forthcoming): what a pull
