@@ -341,7 +341,8 @@ The operations that cross the boundary:
   is the "non-fast-forward" rejection.
 - **`git pull`**: `git fetch`, followed by integrating the fetched
   branch into the current one. How it integrates is a setting. The
-  framework sets `pull.rebase = true`; the next page explains the
+  framework sets `pull.rebase = true`;
+  [Rebasing on pull](integrating.md#rebasing-on-pull) explains the
   choice.
 
 A local branch's **upstream** is the remote-tracking branch it is
@@ -406,7 +407,7 @@ a fresh clone cannot recover what another clone discarded.
 
 The pages that follow are being published one at a time.
 
-- **Integrating Changes** (forthcoming): fast-forwards, merge
+- **[Integrating Changes](integrating.md)**: fast-forwards, merge
   commits, rebasing, squashing, cherry-picking, and resolving
   conflicts.
 - **Rewriting and Recovering** (forthcoming): amending, fixups,

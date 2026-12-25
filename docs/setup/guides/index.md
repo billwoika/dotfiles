@@ -124,6 +124,10 @@ reader who already uses it gets the framework-specific details.
   pointers, the index, remotes and remote-tracking branches, and why
   committed work is hard to lose. More pages in this group are
   forthcoming.
+- **[Integrating Changes](git/integrating.md)**: what fast-forwards,
+  merge commits, rebases, and squashes each do to history, compared
+  in one table, plus cherry-picking, reading and resolving
+  conflicts, and force-pushing safely.
 
 ### Bootstrapping
 

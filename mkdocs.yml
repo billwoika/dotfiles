@@ -106,6 +106,7 @@ nav:
         - 'Observability': setup/guides/debugging/production.md
       - 'Git':
         - setup/guides/git/index.md
+        - 'Integrating Changes': setup/guides/git/integrating.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md
