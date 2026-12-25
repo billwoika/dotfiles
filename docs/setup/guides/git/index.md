@@ -382,8 +382,8 @@ optimization underneath it.
 The practical meaning is that committed work is very hard to lose. A
 bad rebase, a reset to the wrong commit, a deleted branch: in each
 case the commits are still present, and the reflog has their hashes.
-The recovery techniques are the subject of a later page in this
-section; the handbook's
+[Rewriting and Recovering](rewriting.md#the-reflog) has the
+techniques; the handbook's
 [Recovering from mistakes](../../../handbook/git-conventions.md#recovering-from-mistakes)
 has the short version.
 
@@ -410,7 +410,7 @@ The pages that follow are being published one at a time.
 - **[Integrating Changes](integrating.md)**: fast-forwards, merge
   commits, rebasing, squashing, cherry-picking, and resolving
   conflicts.
-- **Rewriting and Recovering** (forthcoming): amending, fixups,
+- **[Rewriting and Recovering](rewriting.md)**: amending, fixups,
   interactive rebase, reset, revert, and the reflog.
 - **Worktrees and Parallel Work** (forthcoming): several checkouts
   of one repository, and when a stash or a second clone fits better.

@@ -462,6 +462,6 @@ Force-pushing is for personal branches. Protected branches refuse it
 at the code host, which is the enforcement behind "do not rebase
 `master`".
 
-The next page, Rewriting and Recovering (forthcoming), covers the
+The next page, [Rewriting and Recovering](rewriting.md), covers the
 commands that change commits on purpose, and how to get back what
 they replaced.

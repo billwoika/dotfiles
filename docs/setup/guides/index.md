@@ -128,6 +128,10 @@ reader who already uses it gets the framework-specific details.
   merge commits, rebases, and squashes each do to history, compared
   in one table, plus cherry-picking, reading and resolving
   conflicts, and force-pushing safely.
+- **[Rewriting and Recovering](git/rewriting.md)**: amending,
+  fixup commits and interactive rebase, the three reset modes,
+  revert, the reflog, recovery recipes, and what cannot be
+  recovered.
 
 ### Bootstrapping
 
