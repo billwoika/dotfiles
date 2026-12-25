@@ -419,8 +419,9 @@ The pages that follow are being published one at a time.
   and the framework's default.
 - **[Pull Requests and Code Hosts](code-hosts.md)**: what a pull
   request is, and how GitHub, GitLab, Bitbucket, and Gitea differ.
-- **Self-Hosting Gitea** (forthcoming): running a private code host
-  securely and usefully.
+- **[Running a Code Host](running-a-code-host.md)**: Gitea on a home
+  network, set up securely, as a way to learn what administering an
+  organization on any host involves.
 - **Development and Testing Environments** (forthcoming): preview
   and staging environments, and how they map to branches.
 

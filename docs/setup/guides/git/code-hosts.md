@@ -287,7 +287,7 @@ changes. Three habits keep that cheap.
   lives on the host and is lost in a migration unless exported. The
   commit message is in git and goes everywhere the history goes.
 
-The next page, Running a Code Host (forthcoming), installs Gitea and
+The next page, [Running a Code Host](running-a-code-host.md), installs Gitea and
 works through the administration that the settings pages on this
 page's hosted services normally hide.
 

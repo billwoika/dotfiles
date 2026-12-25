@@ -145,6 +145,12 @@ reader who already uses it gets the framework-specific details.
   request is, branches versus forks, the rules worth enforcing, and
   GitHub, GitLab, Bitbucket Cloud, and Gitea compared by vocabulary,
   merge methods, and what each can enforce.
+- **[Running a Code Host](git/running-a-code-host.md)**: a small,
+  secure Gitea on a home network with rootless Podman, then the
+  administration hosted services hide: organizations, teams, branch
+  protection, a CI runner, offboarding, backups, and a tested
+  restore. Ends with an optional Cloudflare Tunnel and Access
+  outline.
 
 ### Bootstrapping
 
