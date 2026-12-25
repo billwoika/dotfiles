@@ -132,6 +132,10 @@ reader who already uses it gets the framework-specific details.
   fixup commits and interactive rebase, the three reset modes,
   revert, the reflog, recovery recipes, and what cannot be
   recovered.
+- **[Worktrees and Parallel Work](git/worktrees.md)**: what a linked
+  worktree shares and what it does not, where to put them, what a
+  new one is missing, cleaning up, and when a stash or a second
+  clone fits better.
 
 ### Bootstrapping
 

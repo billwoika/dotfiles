@@ -308,5 +308,5 @@ The handbook's rule applies to all of this: after a mistake, the
 second command is the one that does the damage. Stop, read
 `git reflog`, and make one deliberate move.
 
-The next page, Worktrees and Parallel Work (forthcoming), covers
+The next page, [Worktrees and Parallel Work](worktrees.md), covers
 working on several branches at once without stashing.

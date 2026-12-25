@@ -108,6 +108,7 @@ nav:
         - setup/guides/git/index.md
         - 'Integrating Changes': setup/guides/git/integrating.md
         - 'Rewriting and Recovering': setup/guides/git/rewriting.md
+        - 'Worktrees': setup/guides/git/worktrees.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md
