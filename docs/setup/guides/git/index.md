@@ -405,8 +405,6 @@ a fresh clone cannot recover what another clone discarded.
 
 ## In this section
 
-The pages that follow are being published one at a time.
-
 - **[Integrating Changes](integrating.md)**: fast-forwards, merge
   commits, rebasing, squashing, cherry-picking, and resolving
   conflicts.
@@ -422,8 +420,9 @@ The pages that follow are being published one at a time.
 - **[Running a Code Host](running-a-code-host.md)**: Gitea on a home
   network, set up securely, as a way to learn what administering an
   organization on any host involves.
-- **Development and Testing Environments** (forthcoming): preview
-  and staging environments, and how they map to branches.
+- **[Development and Testing Environments](environments.md)**: how a
+  team shares a fixed set of pre-production environments safely and
+  courteously.
 
 The framework's own git settings are documented under
 [Git](../../../git/index.md): [Configuration](../../../git/configuration.md)

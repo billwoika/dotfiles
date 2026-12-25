@@ -122,8 +122,7 @@ reader who already uses it gets the framework-specific details.
 - **[How Git Works](git/index.md)**: the object store, why commits
   are snapshots named by their content, branches and `HEAD` as
   pointers, the index, remotes and remote-tracking branches, and why
-  committed work is hard to lose. More pages in this group are
-  forthcoming.
+  committed work is hard to lose.
 - **[Integrating Changes](git/integrating.md)**: what fast-forwards,
   merge commits, rebases, and squashes each do to history, compared
   in one table, plus cherry-picking, reading and resolving
@@ -151,6 +150,11 @@ reader who already uses it gets the framework-specific details.
   protection, a CI runner, offboarding, backups, and a tested
   restore. Ends with an optional Cloudflare Tunnel and Access
   outline.
+- **[Development and Testing Environments](git/environments.md)**:
+  sharing a fixed set of pre-production environments: five models
+  for what gets deployed where, one build promoted to production,
+  the etiquette of claiming and releasing, and why the database is
+  the hard part.
 
 ### Bootstrapping
 

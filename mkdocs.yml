@@ -112,6 +112,7 @@ nav:
         - 'Branching Strategies': setup/guides/git/branching-strategies.md
         - 'Pull Requests and Code Hosts': setup/guides/git/code-hosts.md
         - 'Running a Code Host': setup/guides/git/running-a-code-host.md
+        - 'Development and Testing Environments': setup/guides/git/environments.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md

@@ -382,7 +382,7 @@ splitting work that takes longer than a branch should live.
 - **A shared environment branch that features are merged into for
   testing.** Work from many branches accumulates there with no clean
   way to release part of it. The last page in this section,
-  Development and Testing Environments (forthcoming), covers the
+  [Development and Testing Environments](environments.md), covers the
   problem and the alternatives.
 
 The next page, [Pull Requests and Code Hosts](code-hosts.md), covers
