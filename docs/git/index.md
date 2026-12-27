@@ -21,6 +21,11 @@ claims about what to write in commit messages, when to rebase versus
 merge, how to structure pull requests, code review etiquette. Those
 belong in a team's engineering handbook, not in a tooling framework.
 
+How git itself works is a third subject, covered in the
+[Git guides](../setup/guides/git/index.md) under After Installation:
+the object model, merging and rebasing, recovery, worktrees, and a
+comparison of [branching strategies](../setup/guides/git/branching-strategies.md).
+
 ## In this section
 
 - **[Configuration](configuration.md)** — XDG-compliant config,

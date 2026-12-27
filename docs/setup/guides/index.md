@@ -117,6 +117,45 @@ reader who already uses it gets the framework-specific details.
   Datadog, OpenTelemetry and `traceparent`, the incident flow, and
   sampling, cardinality, cost, and personal data.
 
+### Git
+
+- **[How Git Works](git/index.md)**: the object store, why commits
+  are snapshots named by their content, branches and `HEAD` as
+  pointers, the index, remotes and remote-tracking branches, and why
+  committed work is hard to lose.
+- **[Integrating Changes](git/integrating.md)**: what fast-forwards,
+  merge commits, rebases, and squashes each do to history, compared
+  in one table, plus cherry-picking, reading and resolving
+  conflicts, and force-pushing safely.
+- **[Rewriting and Recovering](git/rewriting.md)**: amending,
+  fixup commits and interactive rebase, the three reset modes,
+  revert, the reflog, recovery recipes, and what cannot be
+  recovered.
+- **[Worktrees and Parallel Work](git/worktrees.md)**: what a linked
+  worktree shares and what it does not, where to put them, what a
+  new one is missing, cleaning up, and when a stash or a second
+  clone fits better.
+- **[Branching Strategies](git/branching-strategies.md)**:
+  trunk-based development, GitHub flow, GitLab flow, Git flow, and
+  release branches from their primary sources, two comparison
+  tables, how to choose, and the framework's default with the cases
+  where it is wrong.
+- **[Pull Requests and Code Hosts](git/code-hosts.md)**: what a pull
+  request is, branches versus forks, the rules worth enforcing, and
+  GitHub, GitLab, Bitbucket Cloud, and Gitea compared by vocabulary,
+  merge methods, and what each can enforce.
+- **[Running a Code Host](git/running-a-code-host.md)**: a small,
+  secure Gitea on a home network with rootless Podman, then the
+  administration hosted services hide: organizations, teams, branch
+  protection, a CI runner, offboarding, backups, and a tested
+  restore. Ends with an optional Cloudflare Tunnel and Access
+  outline.
+- **[Development and Testing Environments](git/environments.md)**:
+  sharing a fixed set of pre-production environments: five models
+  for what gets deployed where, one build promoted to production,
+  the etiquette of claiming and releasing, and why the database is
+  the hard part.
+
 ### Bootstrapping
 
 - **[Bootstrapping a Project](bootstrapping.md)**: a worked example

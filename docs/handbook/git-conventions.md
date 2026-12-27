@@ -327,14 +327,12 @@ how mistakes become disasters.
 
 - **Specific vendor issue-tracker workflow integration.** Each
   team's project management is too specific.
-- **Release branch strategy.** Some teams need long-lived release
-  branches; most don't. A team that does documents its strategy
-  separately.
-- **Hotfix process.** Closely tied to release strategy and
-  team-specific.
-- **Trunk-based development vs GitFlow vs OneFlow.** Religious topic;
-  most modern teams converge on a simple "branch from master, PR to
-  master" pattern that doesn't need a name.
+- **Choosing a branching strategy.** This page assumes short-lived
+  branches from master and pull requests back to it. The comparison
+  of trunk-based development, GitHub flow, GitLab flow, and Git flow,
+  including release branches and hotfixes, is in the
+  [Branching Strategies](../setup/guides/git/branching-strategies.md)
+  guide, along with the cases where this page's assumption is wrong.
 - **Specific commit-message template tooling** (commitizen,
   cocogitto). If the team adopts Conventional Commits, the framework's
   lefthook pattern handles validation; further tooling is optional.

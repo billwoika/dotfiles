@@ -104,6 +104,15 @@ nav:
         - 'Terminal Debuggers': setup/guides/debugging/in-process.md
         - 'The Client and the Wire': setup/guides/debugging/browser-and-network.md
         - 'Observability': setup/guides/debugging/production.md
+      - 'Git':
+        - setup/guides/git/index.md
+        - 'Integrating Changes': setup/guides/git/integrating.md
+        - 'Rewriting and Recovering': setup/guides/git/rewriting.md
+        - 'Worktrees': setup/guides/git/worktrees.md
+        - 'Branching Strategies': setup/guides/git/branching-strategies.md
+        - 'Pull Requests and Code Hosts': setup/guides/git/code-hosts.md
+        - 'Running a Code Host': setup/guides/git/running-a-code-host.md
+        - 'Development and Testing Environments': setup/guides/git/environments.md
       - 'Bootstrapping a Project': setup/guides/bootstrapping.md
     - 'Repository Structure': setup/repository.md
     - 'Customization': setup/customization.md
